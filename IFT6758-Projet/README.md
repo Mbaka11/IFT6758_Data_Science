@@ -1,11 +1,10 @@
-# IFT6758 Repo Template
+# IFT6758 — NHL Data Science
 
-This template provides you with a skeleton of a Python package, `ift6758`, that is installed into your project environment.
-You are encouraged to leverage this package as a skeleton and add all of your reusable code, functions, etc. into relevant modules.
-This makes collaboration much easier as the package could be seen as a "single source of truth" to pull data, create visualizations, etc. rather than relying on a jumble of notebooks.
-You can still run into trouble if branches are not frequently merged as work progresses, so try to not let your branches diverge too much!
+Our project collects NHL play-by-play data, converts it into event tables, and explores shots and goals through notebooks and interactive visualizations. Reusable code lives in the `ift6758` package.
 
-Also included in this repo is an image of the NHL ice rink that you can use in your plots.
+The project is based on the [course repository template](https://github.com/milarobotlearningcourse/data_science_project). Its original `Question 1 sample.ipynb` and `get_player_stats()` helper demonstrate Hockey-Reference player tables; they are not our NHL play-by-play acquisition workflow.
+
+The repository also includes an image of the NHL ice rink.
 It has the correct location of lines, faceoff dots, and length/width ratio as the real NHL rink.
 Note that the rink is 200 feet long and 85 feet wide, with the goal line 11 feet from the nearest edge of the rink, and the blue line 75 feet from the nearest edge of the rink.
 
@@ -44,6 +43,25 @@ Add or remove packages with `uv` rather than `pip`, so that `pyproject.toml` and
 
 Commit both `pyproject.toml` and `uv.lock`; teammates then just run `uv sync` to get the exact same environment.
 
+## Notebooks
+
+- [`notebooks/milestone_1/`](notebooks/milestone_1/): Milestone 1 notebooks, including the original course samples and Qwen setup.
+- [`notebooks/milestone_2/`](notebooks/milestone_2/): Milestone 2 notebooks, added as each section is developed.
+
+Start Jupyter from the project root with `uv run jupyter lab`. Notebooks that use local project files find the root by searching their working directory and its parents for `pyproject.toml` and `ift6758/`. Keep reusable Python code in the package rather than duplicating it across milestones.
+
+The original submission layout remains available in the [`milestone-1` release](https://github.com/Facu-alfaro/IFT6758-Projet/releases/tag/milestone-1).
+
+## Section 1 — Data acquisition
+
+1. Copy `.env.example` to `.env` if you want to change `NHL_DATA_DIR` (default: `data/raw/nhl`). Relative paths are resolved against the project root. Neither `.env` nor raw data belongs in Git.
+2. Open [`1_1_Data_Acquisition.ipynb`](notebooks/milestone_1/1_1_Data_Acquisition.ipynb). All download flags are off by default. Start with the single-game example or the two-game pilot before enabling the full eight-season download.
+3. Completed files are reused on later runs. Inspect failures before claiming full coverage. An offline audit verified 10,395 local games across 2016–17 to 2023–24, with no missing or extra files relative to the cached season lists.
+
+For the RAG comparison, section 7 of [`1_2_RAG_Data_Acquisition.ipynb`](notebooks/milestone_1/1_2_RAG_Data_Acquisition.ipynb) summarizes the **saved results without loading Qwen**. The original documentation snapshots, prompts, responses and local test records are retained separately, not versioned in this repository. To create a new generation, use the Colab setup below and sections 1–6 of the RAG notebook.
+
+**AI assistance and reference provenance.** AI assistance was used in developing the acquisition reference and workflow helpers, and for reviews. Historical comparison files call the local implementation `manual`; this is a historical label, not a claim that the code was written without LLM-generated code. The course's independent-manual-reference requirement remains to be clarified with the course staff. The reported technical tests do not resolve that requirement.
+
 ## LLM setup
 
 All LLM tasks must use [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507).
@@ -72,4 +90,4 @@ To check that everything works (the first run downloads ~8 GB of weights to the 
 
 The suggested environment is a Colab T4 GPU.
 Colab notebooks run in Colab's own Python environment rather than uv.
-[`notebooks/LLM setup.ipynb`](./notebooks/LLM%20setup.ipynb) installs the same package versions as `uv.lock` on Colab, clones your repository, and loads the model; use it as a starting point for your LLM notebooks.
+[`notebooks/milestone_1/LLM setup.ipynb`](./notebooks/milestone_1/LLM%20setup.ipynb) installs the same package versions as `uv.lock` on Colab, clones your repository, and loads the model; use it as a starting point for your LLM notebooks.

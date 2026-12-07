@@ -1,0 +1,35 @@
+# docker-compose.yaml
+
+services:
+  streamlit:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      SERVING_IP: "serving"
+      SERVING_PORT: "5000"
+    depends_on:
+      - serving
+#      args:
+#        ARG: <ARG>
+#    image: ift6758/streamlit:<TAG>
+#    ports:
+#      - <STREAMLIT_PORT>:<STREAMLIT_PORT>
+#    environment:
+#      DOCKER_ENV_VAR: ${LOCAL_ENV_VAR}
+###### IFT6758 only: uncomment below to add the serving container to your docker compose
+  serving:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile.serving
+    environment:
+      WANDB_API_KEY: "${WANDB_API_KEY:?Définis WANDB_API_KEY dans ton terminal}"
+##      args:
+##        ARG: <ARG>
+##    image: ift6758/serving:<TAG>
+##    ports:
+##      - <SERVING_PORT>:<SERVING_PORT>
+##    environment:
+##      OTHER_DOCKER_ENV_VAR: ${OTHER_LOCAL_ENV_VAR}

@@ -142,3 +142,5 @@ dmypy.json
 
 # Ruff
 .ruff_cache/
+# Local Weights & Biases run files
+/wandb/

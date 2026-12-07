@@ -86,13 +86,12 @@ class NHLDataRetriever:
         # Keep each game's raw JSON in its season folder.
         cache_path = self._game_cache_path(game_id)
         from_cache = cache_path.exists()
-        # If cache file exists, load from cache, otherwise fetch from API
         if from_cache:
             game = self._load_game(cache_path)
         else:
             game = self._fetch_game(game_id)
             
-        # Validate basic structure of the game data, result is a dict, with matching id and has a plays list    
+        # Do not cache error payloads or data for a different game.
         if (
             not isinstance(game, dict)
             or game.get("id") != game_id
@@ -102,7 +101,6 @@ class NHLDataRetriever:
                 f"Invalid data for game {game_id}: expected matching id and a plays list"
             )
 
-        # Save newly fetched data and return JSON data
         if not from_cache:
             self._save_game(cache_path, game)
         return game
@@ -143,7 +141,7 @@ class NHLDataRetriever:
         """
         if type(season_start_year) is not int:
             raise TypeError("season_start_year must be an integer")
-        # Restrain to the seasons requiered for project 1, 2016-17 through 2023-24
+        # Limit discovery to the eight seasons required for this milestone.
         if not 2016 <= season_start_year <= 2023:
             raise ValueError("season_start_year must be between 2016 and 2023")
         # Build season code
@@ -235,7 +233,6 @@ class NHLDataRetriever:
         if max_games is not None:
             selected = selected[:max_games]
 
-        # Build the report dictionary, then attempt to load or fetch each selected game, recording successes and failures.
         report = {
             "season": int(f"{season_start_year}{season_start_year + 1}"),
             "discovered": len(discovered),
@@ -245,7 +242,7 @@ class NHLDataRetriever:
             "cached": 0,
             "downloaded": 0,
         }
-        # Attempt to load or fetch each selected game, recording successes and failures.
+        # A failed game should not stop the remaining downloads.
         for game_id in selected:
             was_cached = self._game_cache_path(game_id).exists()
             try:
@@ -313,7 +310,6 @@ class NHLDataRetriever:
         kwargs = {"timeout": self.timeout}
         if params is not None:
             kwargs["params"] = params
-        # Send get request
         response = requests.get(url, **kwargs)
         # Turn HTTP errors into exceptions, including 4xx and 5xx status codes
         response.raise_for_status()
