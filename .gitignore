@@ -19,3 +19,6 @@ venv/
 # Local study notes and context pointer (not for publication)
 /notes/
 /AGENTS.md
+
+# Heavy generated CSVs (HW4)
+HW/HW4_IFT6758_FR/data/*_distilbert.csv
