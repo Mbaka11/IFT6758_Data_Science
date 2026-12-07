@@ -5,6 +5,7 @@
 \usepackage[french]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 
@@ -12,7 +13,7 @@
 
 % Les figures absentes sont remplacées par un cadre pour garder le document compilable.
 \newcommand{\figureattendue}[3]{%
-  \begin{figure}[htbp]
+  \begin{figure}[H]
     \centering
     \IfFileExists{#1}{%
       \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{#1}%
@@ -32,7 +33,6 @@
 
 \begin{document}
 \maketitle
-\noindent\textbf{Brouillon de travail --- analyses et résultats à compléter.}
 \tableofcontents
 \newpage
 
@@ -45,185 +45,227 @@
 \toprule
 Propriété & Résultat \\
 \midrule
-Nombre initial d'observations & 50\,000 \\
-Nombre de valeurs distinctes de la cible & 2 : \texttt{positive}, \texttt{negative} \\
-Valeurs manquantes par colonne & 0 dans \texttt{review} et \texttt{sentiment} \\
-Lignes en double au-delà de la première occurrence & 418 \\
-Nombre d'observations après déduplication & 49\,582 \\
+Nombre d'observations & 50\,000 \\
+Valeurs distinctes de la cible & 2 (\texttt{positive}, \texttt{negative}, 25\,000 de chaque) \\
+Valeurs manquantes & 0 dans \texttt{review} et \texttt{sentiment} \\
+Critiques en double & 418 \\
+Observations après déduplication & 49\,582 \\
 \bottomrule
 \end{tabular}
 \caption{Résumé du jeu de données avant et après déduplication.}
 \end{table}
 
-Le jeu de données initial contient 50\,000 observations et deux colonnes :
-\texttt{review} et \texttt{sentiment}. La cible comporte deux classes,
-\texttt{positive} et \texttt{negative}, avec 25\,000 observations chacune
-avant déduplication. La vérification avec \texttt{isna().sum()} ne relève
-aucune valeur manquante dans les deux colonnes.
+Le jeu de données contient deux colonnes, \texttt{review} et \texttt{sentiment}.
+La méthode \texttt{duplicated()} repère 418 critiques en double, c'est-à-dire
+des occurrences qui répètent une première occurrence. Nous avons gardé la
+première occurrence de chacune avec \texttt{drop\_duplicates(keep="first")}.
+Une nouvelle vérification ne trouve plus de doublon : les 49\,582 critiques
+restantes sont uniques.
 
-La méthode \texttt{duplicated()} identifie 418 lignes en double au-delà de
-leur première occurrence, en considérant l'ensemble des colonnes.
-La vérification sur la seule colonne \texttt{review} retrouve également
-418 doublons. Après suppression des lignes dupliquées avec
-\texttt{drop\_duplicates}, avec le paramètre \texttt{keep="first"}, le jeu de données contient
-49\,582 observations. Les contrôles finaux ne détectent plus ni lignes
-ni critiques dupliquées : les critiques conservées sont donc uniques.
-
-\section*{T3.1 --- Répartition des sentiments}
-\addcontentsline{toc}{section}{T3.1 --- Répartition des sentiments}
+\section*{T3.1 --- Distribution des valeurs cibles}
+\addcontentsline{toc}{section}{T3.1 --- Distribution des valeurs cibles}
 \figureattendue{figures/sentiments.png}{Effectifs des sentiments après déduplication.}{fig:sentiments}
 Après déduplication, le jeu de données contient 24\,884 critiques positives
-(50,19\,\%) et 24\,698 critiques négatives (49,81\,\%), sur un total de
-49\,582 critiques. La figure~\ref{fig:sentiments} montre des effectifs très
-proches : l'écart est de 186 critiques, soit environ 0,38 point de pourcentage
-entre les proportions des deux classes. Le jeu de données reste donc
-approximativement équilibré ; aucune classe ne domine fortement l'autre.
-Cet équilibre ne suffit toutefois pas à établir que les critiques seront
-faciles à classifier.
+(50,19\,\%) et 24\,698 négatives (49,81\,\%), soit 49\,582 critiques au total.
+Les deux classes ont presque le même effectif, avec un écart de 186 critiques
+(0,38 point de pourcentage), comme le montre la figure~\ref{fig:sentiments}.
+Le jeu de données est donc approximativement équilibré, et l'accuracy reste
+une métrique raisonnable pour les modèles suivants.
 
 \section*{T3.2 --- Longueur des critiques}
 \addcontentsline{toc}{section}{T3.2 --- Longueur des critiques}
 \figureattendue{figures/longueurs.png}{Distribution du nombre de mots par critique prétraitée.}{fig:longueurs}
-Les critiques prétraitées n'ont pas toutes la même longueur. Sur les
-49\,582 critiques, le nombre de mots varie de 3 à 1\,435, avec une moyenne
-de 119,67 mots et un écart-type de 90,35 mots. La médiane est de 89 mots ;
-les premier et troisième quartiles sont respectivement de 64 et 145 mots.
-La moitié centrale des critiques contient donc entre 64 et 145 mots.
-
-L'histogramme de la figure~\ref{fig:longueurs} présente une asymétrie à
-droite : la majorité des critiques est relativement courte, tandis que
-quelques critiques très longues étirent la distribution et contribuent à
-une moyenne supérieure à la médiane. Une longueur unique ne décrit donc
-pas toute la variabilité du corpus.
-
-Ces longueurs correspondent au nombre de mots séparés par des espaces
-après prétraitement, et non au nombre de caractères ni aux tokens du
-tokeniseur DistilBERT. La longueur maximale d'entrée du transformeur devra
-être choisie à partir de sa propre tokenisation, en tenant compte du
-compromis entre troncature des critiques et coût de calcul.
+Les critiques n'ont pas toutes la même longueur. Après prétraitement, leur
+nombre de mots va de 3 à 1\,435, avec une moyenne de 119,67 mots (écart-type
+de 90,35). La médiane est de 89 mots, et la moitié des critiques contiennent
+entre 64 et 145 mots (premier et troisième quartiles). L'histogramme de la
+figure~\ref{fig:longueurs} est asymétrique à droite : la plupart des critiques
+sont courtes (le sommet se situe entre 60 et 90 mots) et quelques critiques
+très longues tirent la moyenne au-dessus de la médiane. Ces longueurs sont des
+nombres de mots après prétraitement, pas des tokens de DistilBERT.
 
 \section*{T3.3 --- Fréquence des mots et difficulté de classification}
 \addcontentsline{toc}{section}{T3.3 --- Fréquence des mots et difficulté de classification}
 \figureattendue{figures/mots_frequents.png}{Les 20 mots les plus fréquents après prétraitement.}{fig:frequents}
 \figureattendue{figures/mots_rares.png}{Les 20 mots les moins fréquents après prétraitement.}{fig:rares}
 Le corpus prétraité contient 92\,007 mots distincts. Les 20 mots les plus
-fréquents, représentés dans la figure~\ref{fig:frequents}, sont, par ordre
-décroissant : \texttt{movie}, \texttt{film}, \texttt{one}, \texttt{like},
-\texttt{time}, \texttt{good}, \texttt{character}, \texttt{story},
-\texttt{even}, \texttt{get}, \texttt{would}, \texttt{make}, \texttt{see},
-\texttt{really}, \texttt{scene}, \texttt{well}, \texttt{much},
-\texttt{bad}, \texttt{people} et \texttt{great}.
-Les termes dominants, notamment \texttt{movie} et \texttt{film}, reflètent
-le thème cinématographique du corpus, sans exprimer nécessairement un
-sentiment. Des mots évaluatifs comme \texttt{good}, \texttt{bad} et
-\texttt{great} peuvent en revanche fournir des indices utiles pour la
-classification.
+fréquents (figure~\ref{fig:frequents}) sont, par ordre décroissant :
+\texttt{movie}, \texttt{film}, \texttt{one}, \texttt{like}, \texttt{time},
+\texttt{good}, \texttt{character}, \texttt{story}, \texttt{even},
+\texttt{get}, \texttt{would}, \texttt{make}, \texttt{see}, \texttt{really},
+\texttt{scene}, \texttt{well}, \texttt{much}, \texttt{bad}, \texttt{people} et
+\texttt{great}. La plupart sont des mots du thème du cinéma ou des mots
+courants qui n'expriment pas de sentiment ; seuls \texttt{good},
+\texttt{bad} et \texttt{great} sont évaluatifs.
 
-Les 20 mots affichés dans la figure~\ref{fig:rares} n'apparaissent chacun
-qu'une seule fois. On y trouve notamment \texttt{seneca}, \texttt{skynet},
-\texttt{eucharist} et \texttt{dinasours}, ce qui illustre la présence de
-références particulières, de termes spécialisés ou de formes possiblement
-mal orthographiées. Ils constituent une sélection parmi les mots de
-fréquence minimale : le code retient les 20 dernières entrées de la série
-triée par fréquence décroissante avec \texttt{value\_counts()}, sans
-imposer de critère secondaire pour départager les ex æquo. Il ne s'agit
-donc pas nécessairement des seuls mots de fréquence égale à un.
+Les 20 mots les moins fréquents (figure~\ref{fig:rares}) n'apparaissent
+qu'une seule fois, par exemple \texttt{seneca}, \texttt{skynet},
+\texttt{eucharist} ou \texttt{dinasours} : ce sont des noms propres, des
+termes rares ou des fautes d'orthographe. Ils ne sont qu'un échantillon, car
+36\,241 mots (39,4\,\%) n'apparaissent qu'une fois.
 
-L'EDA suggère que la classification est envisageable, grâce à un corpus
-approximativement équilibré et à la présence de vocabulaire évaluatif,
-mais qu'elle ne sera pas triviale. Les mots de thème sont partagés entre
-les sentiments, les longueurs varient fortement et les mots rares offrent
-peu d'exemples pour apprendre une association fiable. La polarité peut
-aussi dépendre du contexte, des négations ou de l'ironie, que des fréquences
-globales ne permettent pas d'analyser. En particulier, la suppression des
-stopwords peut retirer des négations et faire perdre une information
-utile. Ces observations ne suffisent donc pas à prédire une accuracy :
-les performances devront être mesurées sur l'ensemble de test.
+L'analyse suggère que la classification est possible, mais pas triviale.
+D'un côté, les classes sont équilibrées et certains mots sont très liés au
+sentiment : \texttt{bad} apparaît environ quatre fois plus dans les critiques
+négatives (14\,563 contre 3\,730) et \texttt{great} environ deux fois et demie
+plus dans les positives (12\,937 contre 5\,163). De l'autre, 15 des 20 mots les
+plus fréquents sont les mêmes dans les deux classes, et \texttt{good} est
+presque aussi fréquent dans les critiques négatives (14\,627) que dans les
+positives (15\,035). Cela peut s'expliquer en partie par le prétraitement, qui
+retire \texttt{not} et \texttt{no} : « not good » devient « good ». Enfin, les
+mots rares sont trop peu fréquents pour qu'on en apprenne une association
+fiable. Les performances réelles seront mesurées sur l'ensemble de test.
 
 \section*{T4.4 --- Représentation TF-IDF et explicabilité LIME}
 \addcontentsline{toc}{section}{T4.4 --- Représentation TF-IDF et explicabilité LIME}
 \subsection*{Limites de TF-IDF et représentation alternative}
-Avec les paramètres par défaut de \texttt{TfidfVectorizer}, chaque critique
-est représentée par les poids de ses mots individuels. Cette approche
-ignore leur ordre et les expressions composées : elle ne représente donc
-pas directement les relations syntaxiques ou la portée d'une négation.
-Elle ne rapproche pas non plus automatiquement des synonymes et attribue
-la même caractéristique à un mot quel que soit son contexte. Enfin,
-l'espace de caractéristiques est de grande dimension et très creux,
-car chaque critique ne contient qu'une petite partie du vocabulaire ; les
-mots absents du vocabulaire appris à l'entraînement sont ignorés lors de
-la transformation du test~\cite{sklearn-text}.
+Avec les paramètres par défaut, TF-IDF représente chaque critique par les
+poids de ses mots pris un à un. Cette représentation ignore l'ordre des mots
+et les expressions composées, donc elle ne capte pas la portée d'une négation.
+Elle ne rapproche pas les synonymes et donne la même valeur à un mot quel que
+soit son contexte. Les vecteurs sont de grande dimension et très creux (une
+critique contient en moyenne environ 120 mots), et les mots absents de
+l'entraînement sont ignorés sur le test~\cite{sklearn-text}.
 
-Une alternative est une représentation dense et contextualisée issue d'un
-transformeur préentraîné de type BERT. Contrairement aux poids TF-IDF,
-les représentations des tokens dépendent du contexte gauche et droit et
-peuvent être adaptées à la classification par ajustement du
-modèle~\cite{bert}. Cette approche pourrait mieux exploiter les relations
-entre mots et certaines formulations complexes du sentiment, mais son
-coût de calcul est plus élevé et une amélioration sur ce corpus doit être
-vérifiée expérimentalement. La tâche 5 étudiera cette piste avec
-DistilBERT. Aucun modèle ne peut toutefois reconstituer systématiquement
-une négation supprimée lors du prétraitement : cette perte d'information
-reste une limite commune aux données utilisées ici.
+Une alternative est une représentation dense et contextuelle issue d'un
+transformeur préentraîné comme BERT~\cite{bert}. Le vecteur d'un mot y dépend
+des mots qui l'entourent, et des mots de sens proche ont des vecteurs proches ;
+le modèle peut aussi être ajusté à la classification. Son coût de calcul est
+plus élevé et le gain doit être vérifié : c'est l'objet de la tâche 5. Cette
+représentation ne peut pas non plus récupérer une négation déjà retirée par le
+prétraitement.
 
 \subsection*{Interprétation d'une prédiction avec LIME}
 \figureattendue{figures/lime.png}{Explication LIME de la critique sélectionnée dans le notebook.}{fig:lime}
-La critique sélectionnée porte l'identifiant 29\,171 et sa classe réelle
-est négative. Le modèle attribue à la classe positive une probabilité
-arrondie de 0,0602, soit 6,02\,\%, contre environ 93,98\,\% à la classe
-négative. La prédiction est donc négative et concorde avec l'étiquette
-réelle. Il s'agit des probabilités estimées par le modèle, et non d'une
-garantie de justesse ou d'une mesure démontrée de calibration.
+La critique expliquée est la première du jeu de test (identifiant 29\,171) et
+sa classe réelle est négative. Le modèle donne une probabilité de 0,0602 à la
+classe positive : il prédit donc « négatif », ce qui est correct. LIME explique
+ici la classe positive (figure~\ref{fig:lime}) : les barres rouges diminuent sa
+probabilité, les vertes l'augmentent. Les plus fortes contributions négatives
+viennent de \texttt{incoherent}, \texttt{existent}, \texttt{moronic},
+\texttt{dreadful} et \texttt{horrible}, suivis de \texttt{skull} et
+\texttt{rat} ; seuls \texttt{pawn}, \texttt{highly} et \texttt{waterproof}
+poussent vers le positif, avec des poids plus faibles.
 
-LIME explique ici la sortie de la classe \texttt{positive}. Dans la
-figure~\ref{fig:lime}, les contributions rouges, de signe négatif,
-défavorisent cette classe ; les contributions vertes, de signe positif,
-la favorisent. Parmi les mots affichés, \texttt{incoherent},
-\texttt{existent}, \texttt{moronic}, \texttt{dreadful} et
-\texttt{horrible} ont les contributions négatives les plus importantes.
-Les termes \texttt{pawn}, \texttt{highly} et \texttt{waterproof}
-contribuent dans le sens positif, mais leurs poids locaux sont moins
-élevés en valeur absolue que ceux des principaux termes négatifs.
-Plusieurs mots explicitement péjoratifs fournissent ainsi une explication
-plausible de la prédiction négative. Le signe associé à un mot tel que
-\texttt{existent} ne signifie toutefois pas qu'il serait intrinsèquement
-négatif : il décrit une association locale apprise par le modèle.
+Des mots comme \texttt{incoherent}, \texttt{moronic}, \texttt{dreadful} et
+\texttt{horrible} sont clairement péjoratifs, donc l'explication est cohérente
+avec la prédiction. Les autres sont plus surprenants. En lisant la critique, on
+voit qu'elle est sarcastique : elle parle de « thick skulls » et de « furry
+pawns », de « chasing rats with a sledgehammer » et d'« inventing waterproof
+teabags », et elle dit que l'intrigue est « non-existent » et les personnages
+« highly moronic ». Ces mots n'expriment pas eux-mêmes un sentiment :
+\texttt{existent} seul perd le « non- », et \texttt{highly} a un poids positif
+alors qu'il qualifie \texttt{moronic}. Le modèle Naïve Bayes ne voit que des
+mots isolés, ce qui illustre les limites de TF-IDF vues plus haut.
 
-LIME construit une approximation interprétable dans le voisinage de cette
-critique, à partir de perturbations du texte~\cite{lime}. Les barres sont
-les coefficients de cette approximation locale, pas les paramètres
-originaux de Naïve Bayes, et leur somme ne doit pas être assimilée à la
-probabilité prédite. L'explication dépend des perturbations et du
-voisinage retenus ; elle ne constitue ni une explication causale ni une
-description complète du comportement du classificateur sur tout le corpus.
+LIME ne donne qu'une approximation locale, construite à partir de
+perturbations du texte~\cite{lime} : les barres sont les coefficients de ce
+petit modèle, pas ceux de Naïve Bayes, et ne décrivent pas le comportement du
+classificateur sur tout le corpus.
 
 \section*{T5 --- Exploration de DistilBERT et comparaison}
 \addcontentsline{toc}{section}{T5 --- Exploration de DistilBERT et comparaison}
 \subsection*{T5.1 --- Implémentation et protocole expérimental}
-\acompleter{Décrire le modèle \texttt{distilbert-base-uncased}, les données prétraitées utilisées et l'encodage négatif = 0, positif = 1.}
-\acompleter{Confirmer le même découpage entraînement/test que Naïve Bayes (\texttt{test\_size=0.2}, \texttt{random\_state=42}). Décrire la validation réservée dans l'ensemble d'entraînement pour choisir les hyperparamètres sans utiliser le test.}
-\acompleter{Documenter la tokenisation, la troncature, le padding, la longueur maximale, la taille des lots, les graines aléatoires, les versions principales, le matériel et le temps d'entraînement mesuré.}
+Nous ajustons le modèle préentraîné \texttt{distilbert-base-uncased} avec une
+tête de classification à deux classes. Les entrées sont les critiques
+prétraitées des tâches précédentes, avec les étiquettes négatif = 0 et
+positif = 1. L'implémentation utilise les bibliothèques Hugging Face et suit
+la démarche du tutoriel~\cite{hf-tutorial}, adaptée aux données du devoir.
+Les critiques prétraitées sont enregistrées en CSV (colonnes \texttt{text} et
+\texttt{labels}), puis chargées dans des objets \texttt{Dataset}. Pour chaque
+critique, le tokenizer produit les \texttt{input\_ids}, l'\texttt{attention\_mask}
+et les \texttt{token\_type\_ids} attendus par le modèle.
+
+Nous gardons la division de Naïve Bayes : 39\,665 critiques d'entraînement et
+9\,917 de test (\texttt{test\_size=0.2}, \texttt{random\_state=42}). Une
+validation stratifiée de 20\,\% est prélevée dans l'entraînement, avec la même
+graine : DistilBERT est ajusté sur 31\,732 critiques et validé sur 7\,933.
+Le test n'intervient ni dans le choix des hyperparamètres ni dans la sélection
+des checkpoints. Naïve Bayes a donc été ajusté sur plus d'exemples (39\,665
+contre 31\,732), ce qu'il faudra garder en tête pour la comparaison.
+
+Les textes sont tokenisés avec le tokenizer du modèle, tronqués à 256 tokens,
+avec un padding dynamique par lot. Cette limite est un compromis entre le
+texte conservé, la mémoire et le temps de calcul ; nous ne l'avons pas déduite
+de la longueur mesurée en T3.2, qui est un nombre de mots et non de tokens.
+Les lots contiennent au plus 16 exemples et les graines sont fixées à 42.
+Conformément à la consigne, nous utilisons les critiques prétraitées (sans
+stopwords ni ponctuation, lemmatisées), alors que DistilBERT a été préentraîné
+sur du texte brut : cela peut limiter ses performances, ce que nous n'avons pas
+testé.
+
+L'entraînement s'est fait sur Google Colab avec un GPU Tesla T4 et la précision
+mixte FP16 (Transformers 5.22.1, Datasets 4.8.5, Accelerate 1.15.0,
+PyTorch 2.14.1). Le premier entraînement de deux époques a duré 8,66 minutes,
+mesurées autour de \texttt{trainer.train()}.
 
 \subsection*{T5.2 --- Deux approches d'ajustement des hyperparamètres}
-\acompleter{Décrire une configuration de référence, puis deux approches d'ajustement justifiées. Expliquer les hypothèses, les valeurs explorées, le critère de sélection sur validation et les résultats observés.}
+La configuration de référence utilise un taux d'apprentissage de
+\(2\times10^{-5}\), deux époques et une décroissance des poids de 0,01,
+inspirés du tutoriel~\cite{hf-tutorial}. Le modèle est évalué et sauvegardé à
+la fin de chaque époque, et le checkpoint au meilleur F1 de validation est
+rechargé à la fin de l'entraînement.
+
+Nous testons deux approches, en ne changeant qu'un hyperparamètre à la fois, à
+partir du même modèle préentraîné, de la même graine et des mêmes données :
+\begin{enumerate}
+\item un taux d'apprentissage de \(10^{-5}\) avec deux époques : des mises à
+jour plus petites peuvent mieux généraliser, mais aussi ralentir
+l'adaptation, donc l'amélioration n'est pas acquise ;
+\item le taux de \(2\times10^{-5}\) avec trois époques : un passage de plus sur
+les données peut améliorer le F1, et le meilleur checkpoint évite de garder la
+dernière époque si elle généralise moins bien.
+\end{enumerate}
+Le choix se fait sur le F1 de validation. Le test n'est pas utilisé.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{llcccccc}
 \toprule
-Expérience & Configuration & Métrique de validation & Résultat \\
+Expérience & Configuration & Accuracy & Précision & Rappel & F1 & Époque & Durée \\
 \midrule
-Référence & À compléter & À compléter & --- \\
-Approche 1 & À compléter & À compléter & --- \\
-Approche 2 & À compléter & À compléter & --- \\
+Référence & \(2\times10^{-5}\), 2 ép. & 0,9053 & 0,9025 & 0,9096 & 0,9060 & 2 sur 2 & 8,66 \\
+Approche 1 & \(10^{-5}\), 2 ép. & 0,9027 & 0,8924 & 0,9166 & 0,9043 & 2 sur 2 & 7,42 \\
+Approche 2 & \(2\times10^{-5}\), 3 ép. & 0,9094 & 0,9098 & 0,9096 & 0,9097 & 2 sur 3 & 11,50 \\
 \bottomrule
 \end{tabular}
-\caption{Synthèse des expériences. Ajouter des lignes pour les configurations réellement évaluées.}
+\caption{Résultats sur l'ensemble de validation (classe positive). Époque : époque retenue. Durée : entraînement complet, en minutes.}
 \end{table}
-\acompleter{Justifier le choix du meilleur modèle à partir des résultats de validation.}
+
+Avec un taux de \(10^{-5}\), le F1 est de 0,9043, légèrement inférieur à celui
+de la référence (0,9060) : le rappel est plus élevé (0,9166 contre 0,9096) mais
+la précision est plus faible (0,8924 contre 0,9025). Réduire le taux
+d'apprentissage n'améliore donc pas le F1 ici.
+
+Avec trois époques, le F1 de validation est de 0,9097, le meilleur des trois
+configurations (+0,0036 par rapport à la référence). Mais le checkpoint retenu
+est celui de la deuxième époque : à la troisième, le F1 baisse (0,9085) et la
+perte de validation augmente (de 0,271 à 0,348) alors que la perte
+d'entraînement continue de diminuer (de 0,180 à 0,144), ce qui indique un
+surapprentissage. Un passage supplémentaire sur les données n'aide donc pas.
+Le gain vient plutôt du calendrier d'entraînement : par défaut, le taux
+d'apprentissage décroît linéairement jusqu'à zéro à la fin de l'entraînement,
+donc avec trois époques il est encore plus élevé à la fin de la deuxième que
+dans la référence. Nous n'avons pas testé cette explication.
+
+Nous retenons l'approche 2 (trois époques, checkpoint de la deuxième), car
+c'est elle qui a le F1 de validation le plus élevé, critère fixé avant les
+expériences. L'écart avec la référence est petit et vient d'un seul
+entraînement par configuration : il peut être en partie dû à la graine. Ces
+scores sont ceux de la validation et ne se comparent pas à Naïve Bayes, évalué
+sur le test.
 
 \subsection*{T5.3 --- Évaluation et comparaison des modèles}
-\acompleter{Définir l'accuracy, la précision, le rappel et le score F1. Préciser la classe positive et la convention d'agrégation employée pour comparer les modèles de façon cohérente.}
+Les quatre métriques sont calculées pour la classe positive (label 1), pour
+les deux modèles. L'\emph{accuracy} est la part des critiques correctement
+classées. La \emph{précision} est, parmi les critiques prédites positives, la
+part qui est vraiment positive. Le \emph{rappel} est, parmi les critiques
+vraiment positives, la part retrouvée par le modèle. Le \emph{F1} est la
+moyenne harmonique de la précision et du rappel. Comme les classes sont
+équilibrées, l'accuracy et le F1 sont proches ; la précision et le rappel
+indiquent le type d'erreur : une précision basse signifie beaucoup de faux
+positifs, un rappel bas beaucoup de faux négatifs.
 
 \begin{table}[htbp]
 \centering
@@ -231,17 +273,57 @@ Approche 2 & À compléter & À compléter & --- \\
 \toprule
 Modèle & Accuracy & Précision & Rappel & F1 \\
 \midrule
-TF-IDF + Naïve Bayes & --- & --- & --- & --- \\
-DistilBERT sélectionné & --- & --- & --- & --- \\
+TF-IDF + Naïve Bayes & 0,8664 & 0,8722 & 0,8598 & 0,8660 \\
+DistilBERT sélectionné & 0,9097 & 0,9030 & 0,9186 & 0,9108 \\
 \bottomrule
 \end{tabular}
-\caption{Performances mesurées sur le même ensemble de test.}
+\caption{Performances sur l'ensemble de test (9\,917 critiques).}
 \end{table}
 
 \figureattendue{figures/confusion_nb.png}{Matrice de confusion de Naïve Bayes sur l'ensemble de test.}{fig:confusion-nb}
+Dans la matrice de Naïve Bayes (figure~\ref{fig:confusion-nb}), les lignes sont
+la classe réelle et les colonnes la classe prédite, dans l'ordre négatif,
+positif. Sur les 9\,917 critiques du test, 4\,312 critiques négatives et
+4\,280 critiques positives sont bien classées ; 627 critiques négatives sont
+prédites positives (faux positifs) et 698 critiques positives sont prédites
+négatives (faux négatifs). Les deux types d'erreurs sont du même ordre de
+grandeur.
+
 \figureattendue{figures/confusion_distilbert.png}{Matrice de confusion du meilleur DistilBERT sur le même ensemble de test.}{fig:confusion-distilbert}
-\acompleter{Identifier les axes et l'ordre des classes des matrices. Comparer les faux positifs, les faux négatifs et les métriques ; discuter de l'ampleur de l'amélioration réellement obtenue sans supposer que DistilBERT sera meilleur.}
-\acompleter{Discuter du compromis entre performances, coût d'entraînement et interprétabilité. Distinguer une amélioration numérique d'une éventuelle significativité statistique, qui demanderait une analyse supplémentaire.}
+La matrice de DistilBERT (figure~\ref{fig:confusion-distilbert}) a les mêmes
+axes. Elle compte 4\,448 critiques négatives et 4\,573 critiques positives bien
+classées, 491 faux positifs et 405 faux négatifs. Le modèle sélectionné est
+celui de l'approche 2 (trois époques, checkpoint de la deuxième époque), évalué
+une seule fois sur le test.
+
+Sur le test, DistilBERT obtient une accuracy de 0,9097 contre 0,8664 pour
+Naïve Bayes, soit 4,3 points de plus. La précision augmente de 3,1 points
+(0,9030 contre 0,8722), le rappel de 5,9 points (0,9186 contre 0,8598) et le F1
+de 4,5 points (0,9108 contre 0,8660). Le nombre d'erreurs passe de 1\,325 à 896
+(32\,\% de moins) : 136 faux positifs de moins (22\,\%) et 293 faux négatifs de
+moins (42\,\%). Les deux modèles se trompent donc différemment : Naïve Bayes
+fait plus de faux négatifs que de faux positifs (698 contre 627), alors que
+DistilBERT fait un peu plus de faux positifs (491 contre 405).
+
+L'amélioration est nette. L'erreur-type de l'accuracy sur 9\,917 critiques est
+d'environ 0,3 point pour chaque modèle, bien en dessous de l'écart de
+4,3 points. Nous n'avons toutefois pas fait de test statistique apparié
+(par exemple le test de McNemar), et le résultat vient d'un seul entraînement
+de DistilBERT. Il faut aussi rappeler que DistilBERT a été ajusté sur moins
+d'exemples (31\,732 contre 39\,665) et qu'il a quand même fait mieux.
+
+Le gain a un coût. Sur notre matériel, l'ajustement de TF-IDF et de Naïve Bayes
+prend environ 2,6 secondes sur CPU, contre 8,66 à 11,50 minutes pour
+DistilBERT sur un GPU T4, selon le nombre d'époques. L'inférence sur les
+9\,917 critiques de test prend environ 23 secondes sur le GPU pour DistilBERT et
+moins d'une seconde sur CPU pour Naïve Bayes (les matériels sont différents, ces
+temps ne sont donc qu'indicatifs). Naïve Bayes reste aussi plus facile à
+interpréter : LIME en donne une explication mot par mot (T4.4), alors que nous
+n'avons pas appliqué LIME à DistilBERT, dont les décisions sont plus difficiles
+à justifier. Une
+amélioration de 4 à 5 points justifie ce coût si la précision est la priorité,
+mais pas nécessairement si le temps de calcul ou la transparence comptent
+davantage.
 
 \addcontentsline{toc}{section}{Références}
 \begin{thebibliography}{9}
@@ -255,6 +337,11 @@ J. Devlin, M.-W. Chang, K. Lee et K. Toutanova (2019).
 \emph{BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding}.
 NAACL-HLT, p.~4171--4186.
 \url{https://aclanthology.org/N19-1423/}.
+
+\bibitem{hf-tutorial}
+Hugging Face, \emph{Getting Started with Sentiment Analysis using Python},
+section sur l'ajustement de DistilBERT avec l'API Trainer.
+\url{https://huggingface.co/blog/sentiment-analysis-python}.
 
 \bibitem{lime}
 M. Ribeiro, S. Singh et C. Guestrin (2016).

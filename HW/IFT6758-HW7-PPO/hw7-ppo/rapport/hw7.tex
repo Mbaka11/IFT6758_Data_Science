@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\acompleter}[1]{\par\noindent\textit{À compléter : #1}\par}
+\newcommand{\E}{\mathbb{E}}
+
+% Les figures absentes sont remplacées par un cadre pour garder le document compilable.
+\newcommand{\figureattendue}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{#1}%
+    }{%
+      \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering
+        Figure à générer avec \texttt{plot\_figures.py}.\\
+        Fichier attendu : \texttt{\detokenize{#1}}}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}%
+}
+
+\title{IFT6758 --- Devoir 7\\PPO et fonction de valeur comme baseline}
+\author{Nom : \textbf{Marsel Bakashov}\\Numéro étudiant : \textbf{20216284}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Q1 --- La baseline (Space Invaders)}
+\addcontentsline{toc}{section}{Q1 --- La baseline (Space Invaders)}
+\figureattendue{figures/q1_spaceinvaders_baseline.png}{Retour d'évaluation (\texttt{eval/return}) de PPO avec et sans fonction de valeur sur Space Invaders (une graine, 3~millions de pas). Avec la baseline $V_\phi$, le retour monte plus vite et reste au-dessus pendant tout l'entraînement, mais il varie aussi davantage d'une évaluation à l'autre.}{fig:q1}
+
+\subsection*{(a) Quelle version apprend le plus vite ?}
+La version avec baseline apprend plus vite (figure~\ref{fig:q1}). Elle dépasse un retour
+de 40 après environ 0,70~million de pas, contre 2,36~millions sans baseline, soit environ
+3,4~fois plus tôt. Elle reste devant pendant tout l'entraînement~:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Retour d'évaluation moyen & 0--1\,M pas & 1--2\,M pas & 2--3\,M pas \\
+\midrule
+Avec baseline & 27,3 & 45,0 & 56,9 \\
+Sans baseline & 17,5 & 24,3 & 31,9 \\
+\bottomrule
+\end{tabular}
+\caption{Moyenne de \texttt{eval/return} sur chaque tranche d'un million de pas (une graine).}
+\end{table}
+
+Nous comparons des moyennes par tranche plutôt que le dernier point, car le retour
+d'évaluation varie beaucoup d'une évaluation à l'autre~: chaque point ne porte que sur
+5~épisodes, et l'évaluation tire les actions au hasard (\texttt{eval\_deterministic: False}
+pour Space Invaders). La version avec baseline varie le plus, entre 40 et 99 sur le
+dernier million de pas. Nous n'avons entraîné qu'une graine par réglage.
+
+\subsection*{(b) La baseline ne change pas l'espérance du gradient}
+Le gradient de la perte \texttt{pg\_loss} du devoir est
+$-\E\big[\nabla_\theta\log\pi_\theta(a_t|s_t)\,A_t\big]$. Avec une baseline, l'avantage
+vaut $A_t = R_t - b(s_t)$, donc ce gradient se sépare en deux termes~:
+\[
+-\E\big[\nabla_\theta\log\pi_\theta(a_t|s_t)\,R_t\big]
+\;+\;\E\big[\nabla_\theta\log\pi_\theta(a_t|s_t)\,b(s_t)\big].
+\]
+Il suffit de montrer que le deuxième terme est nul.
+
+\begin{enumerate}
+  \item Pour un état $s$ fixé, les probabilités des actions font toujours 1 au total~:
+        $\sum_a \pi_\theta(a|s) = 1$, quels que soient les poids $\theta$.
+  \item Cette somme ne change donc pas quand $\theta$ change~: sa dérivée est nulle,
+        $\nabla_\theta \sum_a \pi_\theta(a|s) = 0$.
+  \item La dérivée du logarithme donne
+        $\nabla_\theta\log\pi_\theta(a|s) = \nabla_\theta\pi_\theta(a|s)/\pi_\theta(a|s)$.
+        En moyenne sur les actions, la probabilité $\pi_\theta(a|s)$ se simplifie~:
+        \[
+        \E_{a}\big[\nabla_\theta\log\pi_\theta(a|s)\big]
+        = \sum_a \pi_\theta(a|s)\,\frac{\nabla_\theta\pi_\theta(a|s)}{\pi_\theta(a|s)}
+        = \nabla_\theta \sum_a \pi_\theta(a|s) = 0 .
+        \]
+  \item La baseline $b(s)$ ne dépend que de l'état, pas de l'action choisie~: c'est la
+        même valeur pour toutes les actions, et on peut la sortir de la moyenne. Le
+        deuxième terme vaut donc $b(s)\times 0 = 0$.
+\end{enumerate}
+
+Soustraire une baseline ne change donc pas l'espérance du gradient~; elle ne change que
+le bruit autour de cette espérance (question~(c)).
+Ce raisonnement suit la démonstration classique du gradient de politique avec baseline
+(Sutton et Barto, \emph{Reinforcement Learning: An Introduction}, section~13.4).
+Cette référence a été trouvée avec l'aide d'un LLM.
+
+\subsection*{(c) Pourquoi la baseline réduit-elle la variance ?}
+Le gradient est estimé à chaque pas par
+$g_t = \nabla_\theta\log\pi_\theta(a_t|s_t)\,(R_t - b(s_t))$. D'après~(b), sa moyenne ne
+dépend pas de $b$. Seule sa variance change, et elle grandit avec la taille de
+$(R_t - b(s_t))^2$~: plus ce nombre est grand, plus $g_t$ varie d'un pas à l'autre.
+
+Sans baseline, $R_t$ est grand et contient une partie qui ne dépend que de l'état~: le
+score que l'agent obtient en moyenne à partir de cet état, quelle que soit l'action
+choisie. Dans Space Invaders, les récompenses sont positives (on gagne des points en
+détruisant des ennemis), donc $R_t > 0$ et le gradient pousse vers le haut la probabilité
+de toutes les actions tirées, bonnes ou mauvaises. Il ne les distingue que par de petites
+différences entre de grands nombres, qui changent beaucoup d'un épisode à l'autre.
+
+Avec $b(s_t) = V_\phi(s_t)$, on retire cette partie~: $R_t - V_\phi(s_t)$ est positif si
+l'action a fait mieux que prévu et négatif sinon. Ce nombre est plus petit et centré,
+donc la variance de $g_t$ diminue. Cela marche parce que $V_\phi$ est entraînée
+(\texttt{value\_loss}) à minimiser $(R_t - V_\phi(s_t))^2$, c'est-à-dire à prédire le
+rendement moyen depuis $s_t$.
+
+\section*{Q2 --- PPO contre le gradient de politique, et la troncature}
+\addcontentsline{toc}{section}{Q2 --- PPO contre le gradient de politique, et la troncature}
+\figureattendue{figures/q2_pg_vs_ppo.png}{PPO contre le gradient de politique (PG), \texttt{eval/return} (une graine). À gauche, HalfCheetah (1~million de pas)~: PPO monte jusqu'à environ 2\,000 alors que PG reste autour de 0. À droite, Space Invaders (3~millions de pas)~: PG progresse lentement, PPO apprend plus vite et finit plus haut, mais son retour varie davantage.}{fig:q2pg}
+\figureattendue{figures/q2_halfcheetah_clip.png}{HalfCheetah : effet de $\varepsilon\in\{0{,}05;0{,}2;0{,}5\}$ sur \texttt{eval/return}, \texttt{policy/approx\_kl} et \texttt{policy/clipfrac} (une graine, 1~million de pas).}{fig:q2clip}
+
+\subsection*{PPO contre PG}
+PPO apprend nettement mieux que le gradient de politique sur les deux tâches
+(figure~\ref{fig:q2pg}).
+\begin{itemize}
+  \item \textbf{HalfCheetah.} Le retour de PPO monte de façon continue jusqu'à environ
+        2\,100 (moyenne sur le dernier quart de l'entraînement). Le gradient de politique
+        reste autour de 0 pendant tout l'entraînement et finit à $-9{,}5$~: il n'apprend
+        presque rien.
+  \item \textbf{Space Invaders.} Le gradient de politique progresse, mais lentement~:
+        son retour moyen passe de 9 à 17 sur l'entraînement, contre 25 à 59 pour PPO
+        (moyennes sur le premier et le dernier quart).
+\end{itemize}
+Les deux méthodes utilisent le même taux d'apprentissage et le même nombre de pas
+d'environnement. La différence est le nombre de pas de gradient par lot~: un seul pour
+le gradient de politique, contre \texttt{update\_epochs} $\times$ \texttt{num\_minibatches}
+(320 sur HalfCheetah, 32 sur Space Invaders) pour PPO.
+
+\subsection*{(a) Plusieurs époques sur le même lot}
+Le lot est collecté avec la politique du moment, $\pi_{\text{old}}$. La perte du gradient
+de politique (\texttt{pg\_loss}) n'est valide que pour des actions tirées par la politique
+qu'on dérive. C'est vrai au premier pas~; après, la politique a changé et le lot vient
+d'une politique qui n'existe plus. Le gradient de politique fait donc un seul pas par lot,
+puis recollecte des données.
+
+PPO peut réutiliser le lot grâce à \texttt{ppo\_clip\_loss}~:
+\begin{itemize}
+  \item le ratio $r_t = \pi_\theta(a_t|s_t)/\pi_{\text{old}}(a_t|s_t)$ corrige l'écart entre
+        la politique actuelle et celle qui a collecté les données~;
+  \item la troncature empêche cet écart de grandir~: quand $r_t$ sort de
+        $[1-\varepsilon,\,1+\varepsilon]$ dans le sens favorisé par l'avantage, le minimum
+        choisit le terme tronqué, dont le gradient est nul. La perte ne pousse alors plus
+        cette action.
+\end{itemize}
+La politique reste ainsi proche de $\pi_{\text{old}}$, et on peut faire plusieurs époques
+sur le même lot.
+
+\subsection*{(b) $\varepsilon$ trop petit ou trop grand}
+$\varepsilon = 0{,}2$ donne le meilleur retour (figure~\ref{fig:q2clip}). Les deux autres
+valeurs sont moins bonnes, chacune pour une raison différente~:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & $\varepsilon = 0{,}05$ & $\varepsilon = 0{,}2$ & $\varepsilon = 0{,}5$ \\
+\midrule
+Retour (dernier quart de l'entraînement) & 1\,121 & 2\,105 & 1\,346 \\
+\texttt{approx\_kl} moyenne (maximum) & 0,001 (0,001) & 0,010 (0,016) & 0,087 (0,475) \\
+\texttt{clipfrac} moyenne & 0,22 & 0,16 & 0,17 \\
+\bottomrule
+\end{tabular}
+\caption{HalfCheetah, effet de $\varepsilon$ (une graine).}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{$\varepsilon$ trop petit (0,05).} La politique bouge très peu d'un lot à
+        l'autre (KL $\approx 0{,}001$) et la plus grande part des échantillons est
+        tronquée (22\,\%), donc beaucoup de gradients sont nuls. L'apprentissage est lent~:
+        le retour reste proche de 0 jusqu'à 0,6~million de pas, puis finit à environ 1\,100.
+  \item \textbf{$\varepsilon$ trop grand (0,5).} La troncature n'empêche presque plus la
+        politique de s'éloigner de $\pi_{\text{old}}$~: la KL est environ 9 fois plus grande
+        qu'avec $\varepsilon = 0{,}2$ et atteint 0,48. Le retour monte vite au début, puis
+        stagne autour de 1\,300 en oscillant~: les grands pas rendent l'entraînement
+        instable.
+  \item \textbf{$\varepsilon = 0{,}2$.} La KL reste autour de 0,01~: la politique bouge assez
+        pour apprendre vite, sans s'éloigner trop. C'est le meilleur compromis.
+\end{itemize}
+La fraction tronquée baisse à la fin dans les trois cas, parce que le taux d'apprentissage
+diminue jusqu'à 0 pendant l'entraînement.
+
+\section*{Q3 --- Entraîner la fonction de valeur (HalfCheetah)}
+\addcontentsline{toc}{section}{Q3 --- Entraîner la fonction de valeur (HalfCheetah)}
+\figureattendue{figures/q3_halfcheetah_critic_epochs.png}{HalfCheetah : 1 époque contre 10 époques pour $V_\phi$ (une graine, 1~million de pas). À gauche, le retour d'évaluation~: les deux courbes finissent proches, et celle à 1 époque est plus haute entre 0,2 et 0,6~million de pas. À droite, la variance expliquée~: elle est plus haute avec 10 époques pendant la première moitié de l'entraînement, et négative au tout début.}{fig:q3}
+\subsection*{Effet de la qualité de $V_\phi$ sur l'apprentissage}
+Avec 10 époques, $V_\phi$ est meilleure~: sa variance expliquée est plus haute pendant
+les trois premiers quarts de l'entraînement (figure~\ref{fig:q3}). Le retour de la
+politique n'en profite pas de façon nette~:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Quart de l'entraînement & 1er & 2e & 3e & 4e \\
+\midrule
+Variance expliquée, 10 époques & 0,26 & 0,43 & 0,60 & 0,33 \\
+Variance expliquée, 1 époque & 0,16 & 0,27 & 0,46 & 0,35 \\
+Retour, 10 époques & 304 & 1\,146 & 1\,668 & 2\,105 \\
+Retour, 1 époque & 219 & 1\,621 & 1\,876 & 1\,985 \\
+\bottomrule
+\end{tabular}
+\caption{HalfCheetah, moyennes par quart de l'entraînement (une graine).}
+\end{table}
+
+Avec 1 époque, le retour est même plus haut dans les deuxième et troisième quarts, et
+les deux courbes finissent proches (1\,985 contre 2\,105). L'écart de qualité de $V_\phi$
+est modéré (la variance expliquée reste entre 0,2 et 0,8 dans les deux cas), et avec une
+seule graine nous ne pouvons pas conclure qu'une meilleure $V_\phi$ améliore la politique
+ici. Ce qui reste vrai, d'après~1(c), c'est qu'une $V_\phi$ plus précise réduit la
+variance du gradient~; l'effet est visible sur la qualité de $V_\phi$ mais pas clairement
+sur le retour.
+
+\subsection*{Variance expliquée proche de 0 ou négative}
+Le code du devoir calcule la variance expliquée ainsi (\texttt{explained\_variance} dans
+\texttt{utils.py})~:
+\[
+\mathrm{VE} = 1 - \frac{\mathrm{Var}\big(R_t - V_\phi(s_t)\big)}{\mathrm{Var}(R_t)} .
+\]
+Elle compare l'erreur de $V_\phi$ à celle d'une prédiction qui donnerait la même valeur à
+tous les états.
+\begin{itemize}
+  \item $\mathrm{VE} = 1$~: $V_\phi$ prédit parfaitement les rendements.
+  \item $\mathrm{VE} \approx 0$~: $V_\phi$ ne fait pas mieux que cette prédiction
+        constante~; elle n'a rien appris sur la façon dont le rendement dépend de l'état.
+  \item $\mathrm{VE} < 0$~: $V_\phi$ fait \emph{pire} que la prédiction constante. C'est
+        le cas au début de l'entraînement, quand ses poids sont encore aléatoires
+        (figure~\ref{fig:q3}, à gauche de la courbe de droite).
+\end{itemize}
+Dans ces deux cas, $R_t - V_\phi(s_t)$ n'est pas plus précis que $R_t$~: la baseline ne
+réduit plus la variance du gradient (1(c)), et peut même l'augmenter si $\mathrm{VE} < 0$.
+
+\section*{Q4 --- Meilleurs agents}
+\addcontentsline{toc}{section}{Q4 --- Meilleurs agents}
+\figureattendue{figures/q4_best.png}{Courbes d'apprentissage des agents finaux (HalfCheetah et Space Invaders).}{fig:q4}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Tâche & Paramètres modifiés & Retour final \\
+\midrule
+HalfCheetah & \textit{à compléter} & \textit{à compléter} \\
+Space Invaders & \textit{à compléter} & \textit{à compléter} \\
+\bottomrule
+\end{tabular}
+\caption{Réglages des agents finaux par rapport aux valeurs par défaut.}
+\end{table}
+
+Les vidéos se trouvent dans \texttt{data/<exécution>/videos/final\_policy.mp4}.
+
+\end{document}

@@ -36,8 +36,12 @@ def compute_discounted_returns(rewards, dones, last_value, gamma):
     Arguments: numpy arrays rewards (T, N), dones (T, N), last_value (N,); float gamma.
     Returns:   numpy array of returns, shape (T, N).
     """
-    # TODO: implement the backwards recursion above.
-    raise NotImplementedError
+    returns = np.zeros_like(rewards, dtype=np.float32)
+    next_return = np.asarray(last_value, dtype=np.float32)  # R_T, shape (N,)
+    for t in reversed(range(rewards.shape[0])):
+        next_return = rewards[t] + gamma * (1.0 - dones[t]) * next_return
+        returns[t] = next_return
+    return returns
 
 
 def compute_advantages(returns, values):
@@ -53,7 +57,10 @@ def compute_advantages(returns, values):
     Returns:   (advantages, value_targets), both numpy arrays of shape (T, N).
     """
     # TODO
-    raise NotImplementedError
+    advantages = returns - values
+    # La fonction de valeur apprend à prédire R_t, donc la cible est R_t.
+    value_targets = returns
+    return advantages, value_targets
 
 
 def pg_loss(log_probs, advantages):
@@ -65,7 +72,10 @@ def pg_loss(log_probs, advantages):
     Returns:   a scalar tensor (the loss to MINIMISE).
     """
     # TODO
-    raise NotImplementedError
+    # on veut maximiser E[ log pi(a_t|s_t) * A_t ], 
+    # donc on minimise -E[ log pi(a_t|s_t) * A_t ] avec le signe négatif.
+    loss = -(log_probs * advantages).mean()
+    return loss    
 
 
 def ppo_clip_loss(new_log_probs, old_log_probs, advantages, clip_coef):
@@ -81,7 +91,16 @@ def ppo_clip_loss(new_log_probs, old_log_probs, advantages, clip_coef):
     HINT: compute the ratio from log-probabilities with exp(new - old) for numerical stability.
     """
     # TODO
-    raise NotImplementedError
+    # Ratio pi_new / pi_old, mais on passe par les log-probabilités pour la stabilité numérique.
+    ratio = torch.exp(new_log_probs - old_log_probs)
+    # Le terme non tronqué de la perte PPO.
+    loss_unclipped = ratio * advantages
+    # Le terme tronqué de la perte PPO.
+    loss_clipped = torch.clamp(ratio, 1 - clip_coef, 1 + clip_coef) * advantages
+    # On prend le minimum entre les deux termes pour obtenir la perte finale.
+    # signe moins pour minimiser la perte.
+    loss = -torch.mean(torch.min(loss_unclipped, loss_clipped))
+    return loss, ratio
 
 
 class PPOAgent(object):
@@ -206,7 +225,16 @@ class PPOAgent(object):
                 #   Then subtract self.alg.ent_coef * entropy.mean() to get the total loss.
                 #   Keep the probability ratio in a variable called `ratio`
                 #   (for pg, use ratio = torch.exp(new_log_probs - old_log_probs[idx])).
-                raise NotImplementedError
+                if self.alg.rl_alg == "pg":
+                    # REINFORCE, donc un seul terme de perte.
+                    policy_loss = pg_loss(new_log_probs, mb_adv)
+                    ratio = torch.exp(new_log_probs - old_log_probs[idx])
+                else:
+                    # PPO, donc on utilise la perte tronquée.
+                    policy_loss, ratio = ppo_clip_loss(
+                        new_log_probs, old_log_probs[idx], mb_adv, self.alg.clip_coef
+                    )
+                loss = policy_loss - self.alg.ent_coef * entropy.mean()
 
                 self.policy_optimizer.zero_grad()
                 loss.backward()

@@ -1,0 +1,549 @@
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+env:
+  env_name: HalfCheetah-v5
+  exp_name: q3_critic1epoch_s1
+  num_envs: 8
+  normalize_reward: true
+alg:
+  rl_alg: ppo
+  total_timesteps: 1000000
+  num_steps: 256
+  gamma: 0.99
+  use_baseline: true
+  standardize_advantages: true
+  normalize_obs: true
+  learning_rate: 0.0003
+  anneal_lr: true
+  update_epochs: 10
+  num_minibatches: 32
+  clip_coef: 0.2
+  ent_coef: 0.0
+  max_grad_norm: 0.5
+  target_kl: null
+  init_log_std: 0.0
+  critic_learning_rate: 0.001
+  critic_update_epochs: 1
+  critic_num_minibatches: 32
+  clip_vloss: false
+  use_gpu: false
+  network:
+    layer_sizes:
+    - 64
+    - 64
+    activation: tanh
+logging:
+  seed: 1
+  eval_freq: 10
+  eval_episodes: 5
+  eval_deterministic: true
+  video: false
+  logdir: ''
+
+
+LOGGING TO: D:\School\IFT6758_Data_Science\HW\IFT6758-HW7-PPO\hw7-ppo\ppo\../data\ppo_q3_critic1epoch_s1_HalfCheetah-v5_30-11-2026_16-11-43 
+
+[q3_critic1epoch_s1] it 1/488 steps 2048 train_return nan eval_return nan expl_var -0.028 kl 0.0077 sps 1653
+[q3_critic1epoch_s1] it 2/488 steps 4096 train_return nan eval_return nan expl_var -0.110 kl 0.0081 sps 1587
+[q3_critic1epoch_s1] it 3/488 steps 6144 train_return nan eval_return nan expl_var -0.022 kl 0.0094 sps 1590
+[q3_critic1epoch_s1] it 4/488 steps 8192 train_return -385.8 eval_return nan expl_var 0.399 kl 0.0089 sps 1598
+[q3_critic1epoch_s1] it 5/488 steps 10240 train_return nan eval_return nan expl_var -0.062 kl 0.0083 sps 1587
+[q3_critic1epoch_s1] it 6/488 steps 12288 train_return nan eval_return nan expl_var -0.539 kl 0.0096 sps 1570
+[q3_critic1epoch_s1] it 7/488 steps 14336 train_return nan eval_return nan expl_var -0.085 kl 0.0091 sps 1551
+[q3_critic1epoch_s1] it 8/488 steps 16384 train_return -358.1 eval_return nan expl_var -0.190 kl 0.0098 sps 1552
+[q3_critic1epoch_s1] it 9/488 steps 18432 train_return nan eval_return nan expl_var 0.040 kl 0.0098 sps 1557
+[q3_critic1epoch_s1] it 10/488 steps 20480 train_return nan eval_return -4.6 expl_var 0.063 kl 0.0100 sps 1322
+[q3_critic1epoch_s1] it 11/488 steps 22528 train_return nan eval_return -4.6 expl_var -0.231 kl 0.0094 sps 1338
+[q3_critic1epoch_s1] it 12/488 steps 24576 train_return -291.0 eval_return -4.6 expl_var 0.171 kl 0.0113 sps 1353
+[q3_critic1epoch_s1] it 13/488 steps 26624 train_return nan eval_return -4.6 expl_var 0.212 kl 0.0107 sps 1361
+[q3_critic1epoch_s1] it 14/488 steps 28672 train_return nan eval_return -4.6 expl_var 0.342 kl 0.0090 sps 1371
+[q3_critic1epoch_s1] it 15/488 steps 30720 train_return nan eval_return -4.6 expl_var 0.338 kl 0.0088 sps 1381
+[q3_critic1epoch_s1] it 16/488 steps 32768 train_return -236.5 eval_return -4.6 expl_var 0.302 kl 0.0102 sps 1387
+[q3_critic1epoch_s1] it 17/488 steps 34816 train_return nan eval_return -4.6 expl_var 0.063 kl 0.0087 sps 1397
+[q3_critic1epoch_s1] it 18/488 steps 36864 train_return nan eval_return -4.6 expl_var 0.217 kl 0.0091 sps 1406
+[q3_critic1epoch_s1] it 19/488 steps 38912 train_return nan eval_return -4.6 expl_var 0.191 kl 0.0101 sps 1417
+[q3_critic1epoch_s1] it 20/488 steps 40960 train_return -166.2 eval_return 284.6 expl_var 0.417 kl 0.0098 sps 1320
+[q3_critic1epoch_s1] it 21/488 steps 43008 train_return nan eval_return 284.6 expl_var 0.119 kl 0.0083 sps 1332
+[q3_critic1epoch_s1] it 22/488 steps 45056 train_return nan eval_return 284.6 expl_var 0.332 kl 0.0093 sps 1341
+[q3_critic1epoch_s1] it 23/488 steps 47104 train_return nan eval_return 284.6 expl_var 0.490 kl 0.0101 sps 1351
+[q3_critic1epoch_s1] it 24/488 steps 49152 train_return -211.9 eval_return 284.6 expl_var 0.478 kl 0.0095 sps 1357
+[q3_critic1epoch_s1] it 25/488 steps 51200 train_return nan eval_return 284.6 expl_var 0.544 kl 0.0089 sps 1365
+[q3_critic1epoch_s1] it 26/488 steps 53248 train_return nan eval_return 284.6 expl_var 0.595 kl 0.0101 sps 1370
+[q3_critic1epoch_s1] it 27/488 steps 55296 train_return nan eval_return 284.6 expl_var 0.468 kl 0.0106 sps 1376
+[q3_critic1epoch_s1] it 28/488 steps 57344 train_return -186.2 eval_return 284.6 expl_var 0.339 kl 0.0115 sps 1382
+[q3_critic1epoch_s1] it 29/488 steps 59392 train_return nan eval_return 284.6 expl_var 0.129 kl 0.0089 sps 1387
+[q3_critic1epoch_s1] it 30/488 steps 61440 train_return nan eval_return 91.0 expl_var -0.180 kl 0.0107 sps 1328
+[q3_critic1epoch_s1] it 31/488 steps 63488 train_return nan eval_return 91.0 expl_var 0.080 kl 0.0095 sps 1332
+[q3_critic1epoch_s1] it 32/488 steps 65536 train_return -106.9 eval_return 91.0 expl_var 0.147 kl 0.0115 sps 1337
+[q3_critic1epoch_s1] it 33/488 steps 67584 train_return nan eval_return 91.0 expl_var -0.062 kl 0.0095 sps 1343
+[q3_critic1epoch_s1] it 34/488 steps 69632 train_return nan eval_return 91.0 expl_var 0.102 kl 0.0108 sps 1349
+[q3_critic1epoch_s1] it 35/488 steps 71680 train_return nan eval_return 91.0 expl_var 0.210 kl 0.0085 sps 1354
+[q3_critic1epoch_s1] it 36/488 steps 73728 train_return -116.4 eval_return 91.0 expl_var 0.198 kl 0.0094 sps 1360
+[q3_critic1epoch_s1] it 37/488 steps 75776 train_return nan eval_return 91.0 expl_var 0.402 kl 0.0101 sps 1363
+[q3_critic1epoch_s1] it 38/488 steps 77824 train_return nan eval_return 91.0 expl_var 0.505 kl 0.0109 sps 1366
+[q3_critic1epoch_s1] it 39/488 steps 79872 train_return nan eval_return 91.0 expl_var 0.180 kl 0.0095 sps 1366
+[q3_critic1epoch_s1] it 40/488 steps 81920 train_return -182.7 eval_return 444.3 expl_var 0.132 kl 0.0100 sps 1316
+[q3_critic1epoch_s1] it 41/488 steps 83968 train_return nan eval_return 444.3 expl_var 0.445 kl 0.0104 sps 1321
+[q3_critic1epoch_s1] it 42/488 steps 86016 train_return nan eval_return 444.3 expl_var 0.441 kl 0.0105 sps 1324
+[q3_critic1epoch_s1] it 43/488 steps 88064 train_return -174.3 eval_return 444.3 expl_var 0.494 kl 0.0103 sps 1329
+[q3_critic1epoch_s1] it 44/488 steps 90112 train_return nan eval_return 444.3 expl_var 0.088 kl 0.0121 sps 1333
+[q3_critic1epoch_s1] it 45/488 steps 92160 train_return nan eval_return 444.3 expl_var 0.086 kl 0.0109 sps 1339
+[q3_critic1epoch_s1] it 46/488 steps 94208 train_return nan eval_return 444.3 expl_var 0.131 kl 0.0110 sps 1342
+[q3_critic1epoch_s1] it 47/488 steps 96256 train_return -111.4 eval_return 444.3 expl_var 0.123 kl 0.0091 sps 1345
+[q3_critic1epoch_s1] it 48/488 steps 98304 train_return nan eval_return 444.3 expl_var 0.074 kl 0.0099 sps 1350
+[q3_critic1epoch_s1] it 49/488 steps 100352 train_return nan eval_return 444.3 expl_var 0.256 kl 0.0089 sps 1355
+[q3_critic1epoch_s1] it 50/488 steps 102400 train_return nan eval_return 3.1 expl_var 0.179 kl 0.0106 sps 1321
+[q3_critic1epoch_s1] it 51/488 steps 104448 train_return -71.8 eval_return 3.1 expl_var 0.361 kl 0.0109 sps 1326
+[q3_critic1epoch_s1] it 52/488 steps 106496 train_return nan eval_return 3.1 expl_var 0.168 kl 0.0106 sps 1329
+[q3_critic1epoch_s1] it 53/488 steps 108544 train_return nan eval_return 3.1 expl_var -0.021 kl 0.0098 sps 1334
+[q3_critic1epoch_s1] it 54/488 steps 110592 train_return nan eval_return 3.1 expl_var 0.055 kl 0.0096 sps 1338
+[q3_critic1epoch_s1] it 55/488 steps 112640 train_return 0.6 eval_return 3.1 expl_var 0.126 kl 0.0086 sps 1341
+[q3_critic1epoch_s1] it 56/488 steps 114688 train_return nan eval_return 3.1 expl_var 0.105 kl 0.0096 sps 1341
+[q3_critic1epoch_s1] it 57/488 steps 116736 train_return nan eval_return 3.1 expl_var 0.105 kl 0.0112 sps 1343
+[q3_critic1epoch_s1] it 58/488 steps 118784 train_return nan eval_return 3.1 expl_var 0.078 kl 0.0095 sps 1347
+[q3_critic1epoch_s1] it 59/488 steps 120832 train_return -9.6 eval_return 3.1 expl_var 0.199 kl 0.0115 sps 1350
+[q3_critic1epoch_s1] it 60/488 steps 122880 train_return nan eval_return -60.2 expl_var 0.026 kl 0.0097 sps 1324
+[q3_critic1epoch_s1] it 61/488 steps 124928 train_return nan eval_return -60.2 expl_var 0.034 kl 0.0103 sps 1328
+[q3_critic1epoch_s1] it 62/488 steps 126976 train_return nan eval_return -60.2 expl_var 0.086 kl 0.0107 sps 1330
+[q3_critic1epoch_s1] it 63/488 steps 129024 train_return 30.2 eval_return -60.2 expl_var -0.071 kl 0.0118 sps 1332
+[q3_critic1epoch_s1] it 64/488 steps 131072 train_return nan eval_return -60.2 expl_var 0.141 kl 0.0107 sps 1335
+[q3_critic1epoch_s1] it 65/488 steps 133120 train_return nan eval_return -60.2 expl_var 0.112 kl 0.0111 sps 1338
+[q3_critic1epoch_s1] it 66/488 steps 135168 train_return nan eval_return -60.2 expl_var 0.058 kl 0.0113 sps 1342
+[q3_critic1epoch_s1] it 67/488 steps 137216 train_return 35.2 eval_return -60.2 expl_var 0.182 kl 0.0108 sps 1344
+[q3_critic1epoch_s1] it 68/488 steps 139264 train_return nan eval_return -60.2 expl_var 0.133 kl 0.0109 sps 1346
+[q3_critic1epoch_s1] it 69/488 steps 141312 train_return nan eval_return -60.2 expl_var 0.295 kl 0.0102 sps 1348
+[q3_critic1epoch_s1] it 70/488 steps 143360 train_return nan eval_return -70.0 expl_var 0.589 kl 0.0133 sps 1323
+[q3_critic1epoch_s1] it 71/488 steps 145408 train_return 34.4 eval_return -70.0 expl_var 0.312 kl 0.0093 sps 1325
+[q3_critic1epoch_s1] it 72/488 steps 147456 train_return nan eval_return -70.0 expl_var 0.100 kl 0.0128 sps 1326
+[q3_critic1epoch_s1] it 73/488 steps 149504 train_return nan eval_return -70.0 expl_var 0.121 kl 0.0100 sps 1329
+[q3_critic1epoch_s1] it 74/488 steps 151552 train_return nan eval_return -70.0 expl_var 0.198 kl 0.0101 sps 1328
+[q3_critic1epoch_s1] it 75/488 steps 153600 train_return 78.8 eval_return -70.0 expl_var 0.205 kl 0.0104 sps 1325
+[q3_critic1epoch_s1] it 76/488 steps 155648 train_return nan eval_return -70.0 expl_var 0.208 kl 0.0119 sps 1326
+[q3_critic1epoch_s1] it 77/488 steps 157696 train_return nan eval_return -70.0 expl_var 0.028 kl 0.0108 sps 1328
+[q3_critic1epoch_s1] it 78/488 steps 159744 train_return nan eval_return -70.0 expl_var 0.059 kl 0.0119 sps 1331
+[q3_critic1epoch_s1] it 79/488 steps 161792 train_return 129.2 eval_return -70.0 expl_var 0.134 kl 0.0107 sps 1333
+[q3_critic1epoch_s1] it 80/488 steps 163840 train_return nan eval_return -130.4 expl_var 0.102 kl 0.0104 sps 1313
+[q3_critic1epoch_s1] it 81/488 steps 165888 train_return nan eval_return -130.4 expl_var 0.156 kl 0.0106 sps 1316
+[q3_critic1epoch_s1] it 82/488 steps 167936 train_return nan eval_return -130.4 expl_var 0.192 kl 0.0106 sps 1317
+[q3_critic1epoch_s1] it 83/488 steps 169984 train_return 186.5 eval_return -130.4 expl_var 0.129 kl 0.0114 sps 1316
+[q3_critic1epoch_s1] it 84/488 steps 172032 train_return nan eval_return -130.4 expl_var 0.581 kl 0.0105 sps 1316
+[q3_critic1epoch_s1] it 85/488 steps 174080 train_return nan eval_return -130.4 expl_var 0.654 kl 0.0125 sps 1318
+[q3_critic1epoch_s1] it 86/488 steps 176128 train_return 144.8 eval_return -130.4 expl_var 0.695 kl 0.0107 sps 1320
+[q3_critic1epoch_s1] it 87/488 steps 178176 train_return nan eval_return -130.4 expl_var 0.122 kl 0.0112 sps 1321
+[q3_critic1epoch_s1] it 88/488 steps 180224 train_return nan eval_return -130.4 expl_var 0.163 kl 0.0119 sps 1320
+[q3_critic1epoch_s1] it 89/488 steps 182272 train_return nan eval_return -130.4 expl_var 0.048 kl 0.0129 sps 1322
+[q3_critic1epoch_s1] it 90/488 steps 184320 train_return 203.1 eval_return -63.2 expl_var 0.133 kl 0.0114 sps 1305
+[q3_critic1epoch_s1] it 91/488 steps 186368 train_return nan eval_return -63.2 expl_var 0.139 kl 0.0120 sps 1307
+[q3_critic1epoch_s1] it 92/488 steps 188416 train_return nan eval_return -63.2 expl_var 0.121 kl 0.0100 sps 1309
+[q3_critic1epoch_s1] it 93/488 steps 190464 train_return nan eval_return -63.2 expl_var 0.123 kl 0.0105 sps 1312
+[q3_critic1epoch_s1] it 94/488 steps 192512 train_return 247.4 eval_return -63.2 expl_var 0.132 kl 0.0108 sps 1314
+[q3_critic1epoch_s1] it 95/488 steps 194560 train_return nan eval_return -63.2 expl_var 0.130 kl 0.0119 sps 1316
+[q3_critic1epoch_s1] it 96/488 steps 196608 train_return nan eval_return -63.2 expl_var -0.008 kl 0.0106 sps 1318
+[q3_critic1epoch_s1] it 97/488 steps 198656 train_return nan eval_return -63.2 expl_var 0.129 kl 0.0110 sps 1320
+[q3_critic1epoch_s1] it 98/488 steps 200704 train_return 286.3 eval_return -63.2 expl_var 0.121 kl 0.0101 sps 1322
+[q3_critic1epoch_s1] it 99/488 steps 202752 train_return nan eval_return -63.2 expl_var 0.119 kl 0.0098 sps 1324
+[q3_critic1epoch_s1] it 100/488 steps 204800 train_return nan eval_return 347.0 expl_var 0.091 kl 0.0102 sps 1306
+[q3_critic1epoch_s1] it 101/488 steps 206848 train_return nan eval_return 347.0 expl_var 0.140 kl 0.0111 sps 1307
+[q3_critic1epoch_s1] it 102/488 steps 208896 train_return 338.7 eval_return 347.0 expl_var 0.097 kl 0.0111 sps 1309
+[q3_critic1epoch_s1] it 103/488 steps 210944 train_return nan eval_return 347.0 expl_var 0.133 kl 0.0101 sps 1312
+[q3_critic1epoch_s1] it 104/488 steps 212992 train_return nan eval_return 347.0 expl_var 0.107 kl 0.0112 sps 1314
+[q3_critic1epoch_s1] it 105/488 steps 215040 train_return nan eval_return 347.0 expl_var 0.037 kl 0.0123 sps 1316
+[q3_critic1epoch_s1] it 106/488 steps 217088 train_return 359.5 eval_return 347.0 expl_var 0.217 kl 0.0126 sps 1318
+[q3_critic1epoch_s1] it 107/488 steps 219136 train_return nan eval_return 347.0 expl_var 0.090 kl 0.0113 sps 1319
+[q3_critic1epoch_s1] it 108/488 steps 221184 train_return nan eval_return 347.0 expl_var 0.032 kl 0.0117 sps 1320
+[q3_critic1epoch_s1] it 109/488 steps 223232 train_return nan eval_return 347.0 expl_var 0.129 kl 0.0114 sps 1322
+[q3_critic1epoch_s1] it 110/488 steps 225280 train_return 462.1 eval_return 598.2 expl_var 0.119 kl 0.0125 sps 1308
+[q3_critic1epoch_s1] it 111/488 steps 227328 train_return nan eval_return 598.2 expl_var 0.130 kl 0.0102 sps 1310
+[q3_critic1epoch_s1] it 112/488 steps 229376 train_return nan eval_return 598.2 expl_var 0.090 kl 0.0108 sps 1312
+[q3_critic1epoch_s1] it 113/488 steps 231424 train_return nan eval_return 598.2 expl_var 0.055 kl 0.0112 sps 1314
+[q3_critic1epoch_s1] it 114/488 steps 233472 train_return 551.4 eval_return 598.2 expl_var 0.212 kl 0.0127 sps 1316
+[q3_critic1epoch_s1] it 115/488 steps 235520 train_return nan eval_return 598.2 expl_var 0.073 kl 0.0110 sps 1317
+[q3_critic1epoch_s1] it 116/488 steps 237568 train_return nan eval_return 598.2 expl_var 0.110 kl 0.0111 sps 1319
+[q3_critic1epoch_s1] it 117/488 steps 239616 train_return nan eval_return 598.2 expl_var 0.190 kl 0.0120 sps 1319
+[q3_critic1epoch_s1] it 118/488 steps 241664 train_return 518.8 eval_return 598.2 expl_var 0.119 kl 0.0139 sps 1320
+[q3_critic1epoch_s1] it 119/488 steps 243712 train_return nan eval_return 598.2 expl_var 0.182 kl 0.0117 sps 1322
+[q3_critic1epoch_s1] it 120/488 steps 245760 train_return nan eval_return 1191.3 expl_var 0.119 kl 0.0110 sps 1309
+[q3_critic1epoch_s1] it 121/488 steps 247808 train_return nan eval_return 1191.3 expl_var 0.172 kl 0.0110 sps 1310
+[q3_critic1epoch_s1] it 122/488 steps 249856 train_return 556.9 eval_return 1191.3 expl_var 0.305 kl 0.0100 sps 1312
+[q3_critic1epoch_s1] it 123/488 steps 251904 train_return nan eval_return 1191.3 expl_var -0.093 kl 0.0123 sps 1313
+[q3_critic1epoch_s1] it 124/488 steps 253952 train_return nan eval_return 1191.3 expl_var 0.033 kl 0.0095 sps 1314
+[q3_critic1epoch_s1] it 125/488 steps 256000 train_return 603.4 eval_return 1191.3 expl_var 0.078 kl 0.0113 sps 1315
+[q3_critic1epoch_s1] it 126/488 steps 258048 train_return nan eval_return 1191.3 expl_var 0.178 kl 0.0110 sps 1316
+[q3_critic1epoch_s1] it 127/488 steps 260096 train_return nan eval_return 1191.3 expl_var 0.180 kl 0.0113 sps 1318
+[q3_critic1epoch_s1] it 128/488 steps 262144 train_return nan eval_return 1191.3 expl_var 0.095 kl 0.0124 sps 1319
+[q3_critic1epoch_s1] it 129/488 steps 264192 train_return 622.2 eval_return 1191.3 expl_var 0.162 kl 0.0120 sps 1320
+[q3_critic1epoch_s1] it 130/488 steps 266240 train_return nan eval_return 1269.8 expl_var -0.007 kl 0.0103 sps 1308
+[q3_critic1epoch_s1] it 131/488 steps 268288 train_return nan eval_return 1269.8 expl_var 0.088 kl 0.0116 sps 1310
+[q3_critic1epoch_s1] it 132/488 steps 270336 train_return nan eval_return 1269.8 expl_var 0.148 kl 0.0115 sps 1311
+[q3_critic1epoch_s1] it 133/488 steps 272384 train_return 658.5 eval_return 1269.8 expl_var 0.217 kl 0.0111 sps 1312
+[q3_critic1epoch_s1] it 134/488 steps 274432 train_return nan eval_return 1269.8 expl_var 0.156 kl 0.0128 sps 1314
+[q3_critic1epoch_s1] it 135/488 steps 276480 train_return nan eval_return 1269.8 expl_var 0.151 kl 0.0117 sps 1315
+[q3_critic1epoch_s1] it 136/488 steps 278528 train_return nan eval_return 1269.8 expl_var 0.187 kl 0.0134 sps 1316
+[q3_critic1epoch_s1] it 137/488 steps 280576 train_return 733.1 eval_return 1269.8 expl_var 0.272 kl 0.0125 sps 1318
+[q3_critic1epoch_s1] it 138/488 steps 282624 train_return nan eval_return 1269.8 expl_var 0.121 kl 0.0116 sps 1319
+[q3_critic1epoch_s1] it 139/488 steps 284672 train_return nan eval_return 1269.8 expl_var 0.164 kl 0.0118 sps 1321
+[q3_critic1epoch_s1] it 140/488 steps 286720 train_return nan eval_return 1381.9 expl_var 0.183 kl 0.0130 sps 1310
+[q3_critic1epoch_s1] it 141/488 steps 288768 train_return 750.6 eval_return 1381.9 expl_var 0.195 kl 0.0119 sps 1312
+[q3_critic1epoch_s1] it 142/488 steps 290816 train_return nan eval_return 1381.9 expl_var 0.101 kl 0.0137 sps 1313
+[q3_critic1epoch_s1] it 143/488 steps 292864 train_return nan eval_return 1381.9 expl_var 0.144 kl 0.0111 sps 1315
+[q3_critic1epoch_s1] it 144/488 steps 294912 train_return nan eval_return 1381.9 expl_var 0.167 kl 0.0120 sps 1317
+[q3_critic1epoch_s1] it 145/488 steps 296960 train_return 864.3 eval_return 1381.9 expl_var 0.203 kl 0.0120 sps 1318
+[q3_critic1epoch_s1] it 146/488 steps 299008 train_return nan eval_return 1381.9 expl_var 0.204 kl 0.0126 sps 1319
+[q3_critic1epoch_s1] it 147/488 steps 301056 train_return nan eval_return 1381.9 expl_var 0.021 kl 0.0105 sps 1321
+[q3_critic1epoch_s1] it 148/488 steps 303104 train_return nan eval_return 1381.9 expl_var 0.208 kl 0.0123 sps 1322
+[q3_critic1epoch_s1] it 149/488 steps 305152 train_return 815.0 eval_return 1381.9 expl_var 0.128 kl 0.0114 sps 1324
+[q3_critic1epoch_s1] it 150/488 steps 307200 train_return nan eval_return 1484.0 expl_var 0.158 kl 0.0124 sps 1313
+[q3_critic1epoch_s1] it 151/488 steps 309248 train_return nan eval_return 1484.0 expl_var 0.166 kl 0.0117 sps 1315
+[q3_critic1epoch_s1] it 152/488 steps 311296 train_return nan eval_return 1484.0 expl_var 0.243 kl 0.0126 sps 1316
+[q3_critic1epoch_s1] it 153/488 steps 313344 train_return 957.6 eval_return 1484.0 expl_var 0.315 kl 0.0134 sps 1317
+[q3_critic1epoch_s1] it 154/488 steps 315392 train_return nan eval_return 1484.0 expl_var 0.092 kl 0.0127 sps 1319
+[q3_critic1epoch_s1] it 155/488 steps 317440 train_return nan eval_return 1484.0 expl_var 0.580 kl 0.0120 sps 1320
+[q3_critic1epoch_s1] it 156/488 steps 319488 train_return nan eval_return 1484.0 expl_var 0.880 kl 0.0135 sps 1321
+[q3_critic1epoch_s1] it 157/488 steps 321536 train_return 849.7 eval_return 1484.0 expl_var 0.657 kl 0.0126 sps 1323
+[q3_critic1epoch_s1] it 158/488 steps 323584 train_return nan eval_return 1484.0 expl_var 0.090 kl 0.0119 sps 1324
+[q3_critic1epoch_s1] it 159/488 steps 325632 train_return nan eval_return 1484.0 expl_var 0.212 kl 0.0141 sps 1325
+[q3_critic1epoch_s1] it 160/488 steps 327680 train_return nan eval_return 1544.9 expl_var 0.256 kl 0.0137 sps 1315
+[q3_critic1epoch_s1] it 161/488 steps 329728 train_return 946.5 eval_return 1544.9 expl_var 0.178 kl 0.0118 sps 1316
+[q3_critic1epoch_s1] it 162/488 steps 331776 train_return nan eval_return 1544.9 expl_var 0.081 kl 0.0119 sps 1317
+[q3_critic1epoch_s1] it 163/488 steps 333824 train_return nan eval_return 1544.9 expl_var 0.166 kl 0.0116 sps 1319
+[q3_critic1epoch_s1] it 164/488 steps 335872 train_return nan eval_return 1544.9 expl_var 0.128 kl 0.0120 sps 1320
+[q3_critic1epoch_s1] it 165/488 steps 337920 train_return 1080.7 eval_return 1544.9 expl_var 0.146 kl 0.0127 sps 1321
+[q3_critic1epoch_s1] it 166/488 steps 339968 train_return nan eval_return 1544.9 expl_var 0.112 kl 0.0118 sps 1321
+[q3_critic1epoch_s1] it 167/488 steps 342016 train_return nan eval_return 1544.9 expl_var 0.168 kl 0.0113 sps 1322
+[q3_critic1epoch_s1] it 168/488 steps 344064 train_return 1086.4 eval_return 1544.9 expl_var 0.186 kl 0.0134 sps 1323
+[q3_critic1epoch_s1] it 169/488 steps 346112 train_return nan eval_return 1544.9 expl_var 0.170 kl 0.0123 sps 1324
+[q3_critic1epoch_s1] it 170/488 steps 348160 train_return nan eval_return 1665.6 expl_var 0.168 kl 0.0136 sps 1315
+[q3_critic1epoch_s1] it 171/488 steps 350208 train_return nan eval_return 1665.6 expl_var 0.136 kl 0.0116 sps 1316
+[q3_critic1epoch_s1] it 172/488 steps 352256 train_return 1019.3 eval_return 1665.6 expl_var 0.184 kl 0.0132 sps 1318
+[q3_critic1epoch_s1] it 173/488 steps 354304 train_return nan eval_return 1665.6 expl_var 0.136 kl 0.0131 sps 1319
+[q3_critic1epoch_s1] it 174/488 steps 356352 train_return nan eval_return 1665.6 expl_var 0.150 kl 0.0116 sps 1320
+[q3_critic1epoch_s1] it 175/488 steps 358400 train_return nan eval_return 1665.6 expl_var 0.162 kl 0.0124 sps 1321
+[q3_critic1epoch_s1] it 176/488 steps 360448 train_return 1065.4 eval_return 1665.6 expl_var 0.298 kl 0.0124 sps 1322
+[q3_critic1epoch_s1] it 177/488 steps 362496 train_return nan eval_return 1665.6 expl_var 0.146 kl 0.0143 sps 1323
+[q3_critic1epoch_s1] it 178/488 steps 364544 train_return nan eval_return 1665.6 expl_var 0.156 kl 0.0121 sps 1325
+[q3_critic1epoch_s1] it 179/488 steps 366592 train_return nan eval_return 1665.6 expl_var 0.175 kl 0.0119 sps 1326
+[q3_critic1epoch_s1] it 180/488 steps 368640 train_return 1193.9 eval_return 1665.4 expl_var 0.245 kl 0.0123 sps 1317
+[q3_critic1epoch_s1] it 181/488 steps 370688 train_return nan eval_return 1665.4 expl_var 0.102 kl 0.0134 sps 1319
+[q3_critic1epoch_s1] it 182/488 steps 372736 train_return nan eval_return 1665.4 expl_var 0.247 kl 0.0131 sps 1319
+[q3_critic1epoch_s1] it 183/488 steps 374784 train_return nan eval_return 1665.4 expl_var 0.135 kl 0.0125 sps 1320
+[q3_critic1epoch_s1] it 184/488 steps 376832 train_return 1194.9 eval_return 1665.4 expl_var 0.177 kl 0.0135 sps 1321
+[q3_critic1epoch_s1] it 185/488 steps 378880 train_return nan eval_return 1665.4 expl_var 0.106 kl 0.0130 sps 1322
+[q3_critic1epoch_s1] it 186/488 steps 380928 train_return nan eval_return 1665.4 expl_var 0.180 kl 0.0157 sps 1323
+[q3_critic1epoch_s1] it 187/488 steps 382976 train_return nan eval_return 1665.4 expl_var 0.156 kl 0.0120 sps 1324
+[q3_critic1epoch_s1] it 188/488 steps 385024 train_return 1215.4 eval_return 1665.4 expl_var 0.301 kl 0.0119 sps 1325
+[q3_critic1epoch_s1] it 189/488 steps 387072 train_return nan eval_return 1665.4 expl_var 0.018 kl 0.0138 sps 1326
+[q3_critic1epoch_s1] it 190/488 steps 389120 train_return nan eval_return 1794.4 expl_var 0.236 kl 0.0121 sps 1317
+[q3_critic1epoch_s1] it 191/488 steps 391168 train_return nan eval_return 1794.4 expl_var 0.140 kl 0.0137 sps 1318
+[q3_critic1epoch_s1] it 192/488 steps 393216 train_return 1308.9 eval_return 1794.4 expl_var 0.366 kl 0.0123 sps 1318
+[q3_critic1epoch_s1] it 193/488 steps 395264 train_return nan eval_return 1794.4 expl_var 0.212 kl 0.0127 sps 1319
+[q3_critic1epoch_s1] it 194/488 steps 397312 train_return nan eval_return 1794.4 expl_var 0.103 kl 0.0121 sps 1320
+[q3_critic1epoch_s1] it 195/488 steps 399360 train_return nan eval_return 1794.4 expl_var 0.158 kl 0.0147 sps 1321
+[q3_critic1epoch_s1] it 196/488 steps 401408 train_return 1267.8 eval_return 1794.4 expl_var 0.261 kl 0.0125 sps 1322
+[q3_critic1epoch_s1] it 197/488 steps 403456 train_return nan eval_return 1794.4 expl_var 0.136 kl 0.0128 sps 1324
+[q3_critic1epoch_s1] it 198/488 steps 405504 train_return nan eval_return 1794.4 expl_var 0.258 kl 0.0125 sps 1325
+[q3_critic1epoch_s1] it 199/488 steps 407552 train_return nan eval_return 1794.4 expl_var 0.064 kl 0.0115 sps 1325
+[q3_critic1epoch_s1] it 200/488 steps 409600 train_return 1299.1 eval_return 1799.0 expl_var 0.341 kl 0.0127 sps 1318
+[q3_critic1epoch_s1] it 201/488 steps 411648 train_return nan eval_return 1799.0 expl_var 0.145 kl 0.0135 sps 1319
+[q3_critic1epoch_s1] it 202/488 steps 413696 train_return nan eval_return 1799.0 expl_var 0.269 kl 0.0131 sps 1320
+[q3_critic1epoch_s1] it 203/488 steps 415744 train_return nan eval_return 1799.0 expl_var 0.191 kl 0.0133 sps 1321
+[q3_critic1epoch_s1] it 204/488 steps 417792 train_return 1290.9 eval_return 1799.0 expl_var 0.289 kl 0.0119 sps 1322
+[q3_critic1epoch_s1] it 205/488 steps 419840 train_return nan eval_return 1799.0 expl_var 0.871 kl 0.0131 sps 1323
+[q3_critic1epoch_s1] it 206/488 steps 421888 train_return nan eval_return 1799.0 expl_var 0.930 kl 0.0134 sps 1324
+[q3_critic1epoch_s1] it 207/488 steps 423936 train_return nan eval_return 1799.0 expl_var 0.924 kl 0.0122 sps 1325
+[q3_critic1epoch_s1] it 208/488 steps 425984 train_return 1223.7 eval_return 1799.0 expl_var 0.418 kl 0.0136 sps 1326
+[q3_critic1epoch_s1] it 209/488 steps 428032 train_return nan eval_return 1799.0 expl_var 0.191 kl 0.0134 sps 1327
+[q3_critic1epoch_s1] it 210/488 steps 430080 train_return nan eval_return 1800.7 expl_var 0.325 kl 0.0139 sps 1319
+[q3_critic1epoch_s1] it 211/488 steps 432128 train_return 1215.6 eval_return 1800.7 expl_var 0.856 kl 0.0131 sps 1321
+[q3_critic1epoch_s1] it 212/488 steps 434176 train_return nan eval_return 1800.7 expl_var 0.158 kl 0.0132 sps 1322
+[q3_critic1epoch_s1] it 213/488 steps 436224 train_return nan eval_return 1800.7 expl_var 0.143 kl 0.0116 sps 1322
+[q3_critic1epoch_s1] it 214/488 steps 438272 train_return nan eval_return 1800.7 expl_var 0.196 kl 0.0135 sps 1323
+[q3_critic1epoch_s1] it 215/488 steps 440320 train_return 1344.4 eval_return 1800.7 expl_var 0.396 kl 0.0128 sps 1324
+[q3_critic1epoch_s1] it 216/488 steps 442368 train_return nan eval_return 1800.7 expl_var 0.215 kl 0.0123 sps 1325
+[q3_critic1epoch_s1] it 217/488 steps 444416 train_return nan eval_return 1800.7 expl_var 0.914 kl 0.0123 sps 1326
+[q3_critic1epoch_s1] it 218/488 steps 446464 train_return nan eval_return 1800.7 expl_var 0.812 kl 0.0144 sps 1327
+[q3_critic1epoch_s1] it 219/488 steps 448512 train_return 1188.6 eval_return 1800.7 expl_var 0.895 kl 0.0142 sps 1328
+[q3_critic1epoch_s1] it 220/488 steps 450560 train_return nan eval_return 1771.0 expl_var 0.155 kl 0.0131 sps 1322
+[q3_critic1epoch_s1] it 221/488 steps 452608 train_return nan eval_return 1771.0 expl_var 0.163 kl 0.0120 sps 1323
+[q3_critic1epoch_s1] it 222/488 steps 454656 train_return nan eval_return 1771.0 expl_var 0.191 kl 0.0125 sps 1324
+[q3_critic1epoch_s1] it 223/488 steps 456704 train_return 1372.6 eval_return 1771.0 expl_var 0.280 kl 0.0129 sps 1325
+[q3_critic1epoch_s1] it 224/488 steps 458752 train_return nan eval_return 1771.0 expl_var 0.093 kl 0.0120 sps 1325
+[q3_critic1epoch_s1] it 225/488 steps 460800 train_return nan eval_return 1771.0 expl_var 0.203 kl 0.0123 sps 1326
+[q3_critic1epoch_s1] it 226/488 steps 462848 train_return nan eval_return 1771.0 expl_var 0.187 kl 0.0119 sps 1327
+[q3_critic1epoch_s1] it 227/488 steps 464896 train_return 1241.7 eval_return 1771.0 expl_var 0.355 kl 0.0147 sps 1328
+[q3_critic1epoch_s1] it 228/488 steps 466944 train_return nan eval_return 1771.0 expl_var 0.894 kl 0.0134 sps 1329
+[q3_critic1epoch_s1] it 229/488 steps 468992 train_return nan eval_return 1771.0 expl_var 0.913 kl 0.0130 sps 1330
+[q3_critic1epoch_s1] it 230/488 steps 471040 train_return nan eval_return 1754.8 expl_var 0.952 kl 0.0118 sps 1324
+[q3_critic1epoch_s1] it 231/488 steps 473088 train_return 1031.5 eval_return 1754.8 expl_var 0.890 kl 0.0134 sps 1324
+[q3_critic1epoch_s1] it 232/488 steps 475136 train_return nan eval_return 1754.8 expl_var 0.126 kl 0.0117 sps 1325
+[q3_critic1epoch_s1] it 233/488 steps 477184 train_return nan eval_return 1754.8 expl_var 0.203 kl 0.0121 sps 1326
+[q3_critic1epoch_s1] it 234/488 steps 479232 train_return nan eval_return 1754.8 expl_var 0.155 kl 0.0126 sps 1327
+[q3_critic1epoch_s1] it 235/488 steps 481280 train_return 1353.0 eval_return 1754.8 expl_var 0.339 kl 0.0122 sps 1328
+[q3_critic1epoch_s1] it 236/488 steps 483328 train_return nan eval_return 1754.8 expl_var 0.212 kl 0.0124 sps 1329
+[q3_critic1epoch_s1] it 237/488 steps 485376 train_return nan eval_return 1754.8 expl_var 0.150 kl 0.0140 sps 1330
+[q3_critic1epoch_s1] it 238/488 steps 487424 train_return nan eval_return 1754.8 expl_var 0.622 kl 0.0147 sps 1331
+[q3_critic1epoch_s1] it 239/488 steps 489472 train_return 1366.8 eval_return 1754.8 expl_var 0.758 kl 0.0138 sps 1332
+[q3_critic1epoch_s1] it 240/488 steps 491520 train_return nan eval_return 1517.3 expl_var 0.236 kl 0.0131 sps 1326
+[q3_critic1epoch_s1] it 241/488 steps 493568 train_return nan eval_return 1517.3 expl_var 0.102 kl 0.0122 sps 1326
+[q3_critic1epoch_s1] it 242/488 steps 495616 train_return nan eval_return 1517.3 expl_var 0.627 kl 0.0140 sps 1328
+[q3_critic1epoch_s1] it 243/488 steps 497664 train_return 1428.6 eval_return 1517.3 expl_var 0.644 kl 0.0138 sps 1328
+[q3_critic1epoch_s1] it 244/488 steps 499712 train_return nan eval_return 1517.3 expl_var 0.260 kl 0.0136 sps 1329
+[q3_critic1epoch_s1] it 245/488 steps 501760 train_return nan eval_return 1517.3 expl_var 0.153 kl 0.0117 sps 1330
+[q3_critic1epoch_s1] it 246/488 steps 503808 train_return nan eval_return 1517.3 expl_var 0.168 kl 0.0144 sps 1331
+[q3_critic1epoch_s1] it 247/488 steps 505856 train_return 1341.1 eval_return 1517.3 expl_var 0.649 kl 0.0129 sps 1332
+[q3_critic1epoch_s1] it 248/488 steps 507904 train_return nan eval_return 1517.3 expl_var 0.880 kl 0.0117 sps 1333
+[q3_critic1epoch_s1] it 249/488 steps 509952 train_return nan eval_return 1517.3 expl_var 0.911 kl 0.0131 sps 1334
+[q3_critic1epoch_s1] it 250/488 steps 512000 train_return 1216.8 eval_return 1773.3 expl_var 0.813 kl 0.0131 sps 1328
+[q3_critic1epoch_s1] it 251/488 steps 514048 train_return nan eval_return 1773.3 expl_var 0.652 kl 0.0127 sps 1329
+[q3_critic1epoch_s1] it 252/488 steps 516096 train_return nan eval_return 1773.3 expl_var 0.818 kl 0.0125 sps 1329
+[q3_critic1epoch_s1] it 253/488 steps 518144 train_return nan eval_return 1773.3 expl_var 0.809 kl 0.0136 sps 1330
+[q3_critic1epoch_s1] it 254/488 steps 520192 train_return 1164.8 eval_return 1773.3 expl_var 0.865 kl 0.0125 sps 1330
+[q3_critic1epoch_s1] it 255/488 steps 522240 train_return nan eval_return 1773.3 expl_var 0.589 kl 0.0139 sps 1331
+[q3_critic1epoch_s1] it 256/488 steps 524288 train_return nan eval_return 1773.3 expl_var 0.889 kl 0.0117 sps 1332
+[q3_critic1epoch_s1] it 257/488 steps 526336 train_return nan eval_return 1773.3 expl_var 0.859 kl 0.0128 sps 1333
+[q3_critic1epoch_s1] it 258/488 steps 528384 train_return 1215.4 eval_return 1773.3 expl_var 0.877 kl 0.0124 sps 1334
+[q3_critic1epoch_s1] it 259/488 steps 530432 train_return nan eval_return 1773.3 expl_var 0.201 kl 0.0135 sps 1335
+[q3_critic1epoch_s1] it 260/488 steps 532480 train_return nan eval_return 1810.8 expl_var 0.202 kl 0.0128 sps 1329
+[q3_critic1epoch_s1] it 261/488 steps 534528 train_return nan eval_return 1810.8 expl_var 0.180 kl 0.0120 sps 1329
+[q3_critic1epoch_s1] it 262/488 steps 536576 train_return 1417.2 eval_return 1810.8 expl_var 0.576 kl 0.0134 sps 1330
+[q3_critic1epoch_s1] it 263/488 steps 538624 train_return nan eval_return 1810.8 expl_var 0.301 kl 0.0127 sps 1331
+[q3_critic1epoch_s1] it 264/488 steps 540672 train_return nan eval_return 1810.8 expl_var 0.253 kl 0.0111 sps 1332
+[q3_critic1epoch_s1] it 265/488 steps 542720 train_return nan eval_return 1810.8 expl_var 0.264 kl 0.0127 sps 1333
+[q3_critic1epoch_s1] it 266/488 steps 544768 train_return 1452.8 eval_return 1810.8 expl_var 0.284 kl 0.0117 sps 1333
+[q3_critic1epoch_s1] it 267/488 steps 546816 train_return nan eval_return 1810.8 expl_var 0.122 kl 0.0137 sps 1334
+[q3_critic1epoch_s1] it 268/488 steps 548864 train_return nan eval_return 1810.8 expl_var 0.242 kl 0.0118 sps 1335
+[q3_critic1epoch_s1] it 269/488 steps 550912 train_return nan eval_return 1810.8 expl_var 0.220 kl 0.0111 sps 1336
+[q3_critic1epoch_s1] it 270/488 steps 552960 train_return 1465.9 eval_return 1892.2 expl_var 0.404 kl 0.0128 sps 1328
+[q3_critic1epoch_s1] it 271/488 steps 555008 train_return nan eval_return 1892.2 expl_var 0.320 kl 0.0110 sps 1328
+[q3_critic1epoch_s1] it 272/488 steps 557056 train_return nan eval_return 1892.2 expl_var -0.079 kl 0.0110 sps 1329
+[q3_critic1epoch_s1] it 273/488 steps 559104 train_return nan eval_return 1892.2 expl_var 0.056 kl 0.0125 sps 1329
+[q3_critic1epoch_s1] it 274/488 steps 561152 train_return 1336.6 eval_return 1892.2 expl_var 0.234 kl 0.0129 sps 1329
+[q3_critic1epoch_s1] it 275/488 steps 563200 train_return nan eval_return 1892.2 expl_var 0.222 kl 0.0115 sps 1329
+[q3_critic1epoch_s1] it 276/488 steps 565248 train_return nan eval_return 1892.2 expl_var 0.290 kl 0.0151 sps 1329
+[q3_critic1epoch_s1] it 277/488 steps 567296 train_return nan eval_return 1892.2 expl_var 0.232 kl 0.0121 sps 1329
+[q3_critic1epoch_s1] it 278/488 steps 569344 train_return 1492.1 eval_return 1892.2 expl_var 0.327 kl 0.0125 sps 1329
+[q3_critic1epoch_s1] it 279/488 steps 571392 train_return nan eval_return 1892.2 expl_var 0.176 kl 0.0120 sps 1330
+[q3_critic1epoch_s1] it 280/488 steps 573440 train_return nan eval_return 1917.6 expl_var 0.367 kl 0.0146 sps 1323
+[q3_critic1epoch_s1] it 281/488 steps 575488 train_return nan eval_return 1917.6 expl_var 0.888 kl 0.0122 sps 1324
+[q3_critic1epoch_s1] it 282/488 steps 577536 train_return 1487.9 eval_return 1917.6 expl_var 0.653 kl 0.0117 sps 1324
+[q3_critic1epoch_s1] it 283/488 steps 579584 train_return nan eval_return 1917.6 expl_var 0.156 kl 0.0113 sps 1324
+[q3_critic1epoch_s1] it 284/488 steps 581632 train_return nan eval_return 1917.6 expl_var 0.267 kl 0.0115 sps 1325
+[q3_critic1epoch_s1] it 285/488 steps 583680 train_return nan eval_return 1917.6 expl_var 0.173 kl 0.0115 sps 1325
+[q3_critic1epoch_s1] it 286/488 steps 585728 train_return 1494.7 eval_return 1917.6 expl_var 0.413 kl 0.0122 sps 1325
+[q3_critic1epoch_s1] it 287/488 steps 587776 train_return nan eval_return 1917.6 expl_var 0.889 kl 0.0116 sps 1326
+[q3_critic1epoch_s1] it 288/488 steps 589824 train_return nan eval_return 1917.6 expl_var 0.933 kl 0.0127 sps 1326
+[q3_critic1epoch_s1] it 289/488 steps 591872 train_return nan eval_return 1917.6 expl_var 0.936 kl 0.0119 sps 1327
+[q3_critic1epoch_s1] it 290/488 steps 593920 train_return 1171.1 eval_return 1981.6 expl_var 0.496 kl 0.0130 sps 1321
+[q3_critic1epoch_s1] it 291/488 steps 595968 train_return nan eval_return 1981.6 expl_var 0.340 kl 0.0127 sps 1321
+[q3_critic1epoch_s1] it 292/488 steps 598016 train_return nan eval_return 1981.6 expl_var 0.271 kl 0.0127 sps 1322
+[q3_critic1epoch_s1] it 293/488 steps 600064 train_return 1510.8 eval_return 1981.6 expl_var 0.340 kl 0.0118 sps 1322
+[q3_critic1epoch_s1] it 294/488 steps 602112 train_return nan eval_return 1981.6 expl_var 0.369 kl 0.0122 sps 1323
+[q3_critic1epoch_s1] it 295/488 steps 604160 train_return nan eval_return 1981.6 expl_var 0.214 kl 0.0129 sps 1323
+[q3_critic1epoch_s1] it 296/488 steps 606208 train_return nan eval_return 1981.6 expl_var 0.922 kl 0.0127 sps 1324
+[q3_critic1epoch_s1] it 297/488 steps 608256 train_return 1546.4 eval_return 1981.6 expl_var 0.866 kl 0.0105 sps 1324
+[q3_critic1epoch_s1] it 298/488 steps 610304 train_return nan eval_return 1981.6 expl_var 0.278 kl 0.0117 sps 1325
+[q3_critic1epoch_s1] it 299/488 steps 612352 train_return nan eval_return 1981.6 expl_var 0.701 kl 0.0122 sps 1325
+[q3_critic1epoch_s1] it 300/488 steps 614400 train_return nan eval_return 1946.5 expl_var 0.903 kl 0.0120 sps 1320
+[q3_critic1epoch_s1] it 301/488 steps 616448 train_return 1466.3 eval_return 1946.5 expl_var 0.888 kl 0.0115 sps 1320
+[q3_critic1epoch_s1] it 302/488 steps 618496 train_return nan eval_return 1946.5 expl_var 0.190 kl 0.0123 sps 1321
+[q3_critic1epoch_s1] it 303/488 steps 620544 train_return nan eval_return 1946.5 expl_var 0.260 kl 0.0125 sps 1321
+[q3_critic1epoch_s1] it 304/488 steps 622592 train_return nan eval_return 1946.5 expl_var 0.805 kl 0.0118 sps 1322
+[q3_critic1epoch_s1] it 305/488 steps 624640 train_return 1420.7 eval_return 1946.5 expl_var 0.820 kl 0.0128 sps 1322
+[q3_critic1epoch_s1] it 306/488 steps 626688 train_return nan eval_return 1946.5 expl_var 0.085 kl 0.0129 sps 1323
+[q3_critic1epoch_s1] it 307/488 steps 628736 train_return nan eval_return 1946.5 expl_var 0.198 kl 0.0117 sps 1323
+[q3_critic1epoch_s1] it 308/488 steps 630784 train_return nan eval_return 1946.5 expl_var 0.099 kl 0.0118 sps 1324
+[q3_critic1epoch_s1] it 309/488 steps 632832 train_return 1543.7 eval_return 1946.5 expl_var 0.234 kl 0.0104 sps 1324
+[q3_critic1epoch_s1] it 310/488 steps 634880 train_return nan eval_return 1881.0 expl_var 0.287 kl 0.0108 sps 1319
+[q3_critic1epoch_s1] it 311/488 steps 636928 train_return nan eval_return 1881.0 expl_var 0.202 kl 0.0110 sps 1319
+[q3_critic1epoch_s1] it 312/488 steps 638976 train_return nan eval_return 1881.0 expl_var 0.224 kl 0.0120 sps 1320
+[q3_critic1epoch_s1] it 313/488 steps 641024 train_return 1580.0 eval_return 1881.0 expl_var 0.216 kl 0.0106 sps 1320
+[q3_critic1epoch_s1] it 314/488 steps 643072 train_return nan eval_return 1881.0 expl_var 0.286 kl 0.0126 sps 1321
+[q3_critic1epoch_s1] it 315/488 steps 645120 train_return nan eval_return 1881.0 expl_var 0.363 kl 0.0121 sps 1321
+[q3_critic1epoch_s1] it 316/488 steps 647168 train_return nan eval_return 1881.0 expl_var 0.876 kl 0.0125 sps 1322
+[q3_critic1epoch_s1] it 317/488 steps 649216 train_return 1437.7 eval_return 1881.0 expl_var 0.746 kl 0.0116 sps 1322
+[q3_critic1epoch_s1] it 318/488 steps 651264 train_return nan eval_return 1881.0 expl_var 0.239 kl 0.0113 sps 1323
+[q3_critic1epoch_s1] it 319/488 steps 653312 train_return nan eval_return 1881.0 expl_var 0.248 kl 0.0112 sps 1323
+[q3_critic1epoch_s1] it 320/488 steps 655360 train_return nan eval_return 1902.2 expl_var 0.185 kl 0.0109 sps 1318
+[q3_critic1epoch_s1] it 321/488 steps 657408 train_return 1449.6 eval_return 1902.2 expl_var 0.589 kl 0.0120 sps 1319
+[q3_critic1epoch_s1] it 322/488 steps 659456 train_return nan eval_return 1902.2 expl_var 0.834 kl 0.0111 sps 1319
+[q3_critic1epoch_s1] it 323/488 steps 661504 train_return nan eval_return 1902.2 expl_var 0.887 kl 0.0119 sps 1320
+[q3_critic1epoch_s1] it 324/488 steps 663552 train_return nan eval_return 1902.2 expl_var 0.876 kl 0.0135 sps 1320
+[q3_critic1epoch_s1] it 325/488 steps 665600 train_return 1362.5 eval_return 1902.2 expl_var 0.731 kl 0.0132 sps 1321
+[q3_critic1epoch_s1] it 326/488 steps 667648 train_return nan eval_return 1902.2 expl_var 0.180 kl 0.0112 sps 1321
+[q3_critic1epoch_s1] it 327/488 steps 669696 train_return nan eval_return 1902.2 expl_var 0.182 kl 0.0120 sps 1322
+[q3_critic1epoch_s1] it 328/488 steps 671744 train_return nan eval_return 1902.2 expl_var 0.242 kl 0.0103 sps 1322
+[q3_critic1epoch_s1] it 329/488 steps 673792 train_return 1584.8 eval_return 1902.2 expl_var 0.284 kl 0.0112 sps 1323
+[q3_critic1epoch_s1] it 330/488 steps 675840 train_return nan eval_return 1856.2 expl_var 0.494 kl 0.0113 sps 1318
+[q3_critic1epoch_s1] it 331/488 steps 677888 train_return nan eval_return 1856.2 expl_var 0.892 kl 0.0116 sps 1318
+[q3_critic1epoch_s1] it 332/488 steps 679936 train_return nan eval_return 1856.2 expl_var 0.867 kl 0.0115 sps 1319
+[q3_critic1epoch_s1] it 333/488 steps 681984 train_return 1501.2 eval_return 1856.2 expl_var 0.404 kl 0.0102 sps 1319
+[q3_critic1epoch_s1] it 334/488 steps 684032 train_return nan eval_return 1856.2 expl_var 0.501 kl 0.0111 sps 1320
+[q3_critic1epoch_s1] it 335/488 steps 686080 train_return nan eval_return 1856.2 expl_var 0.871 kl 0.0123 sps 1320
+[q3_critic1epoch_s1] it 336/488 steps 688128 train_return 1436.6 eval_return 1856.2 expl_var 0.857 kl 0.0106 sps 1320
+[q3_critic1epoch_s1] it 337/488 steps 690176 train_return nan eval_return 1856.2 expl_var 0.231 kl 0.0115 sps 1321
+[q3_critic1epoch_s1] it 338/488 steps 692224 train_return nan eval_return 1856.2 expl_var 0.243 kl 0.0104 sps 1322
+[q3_critic1epoch_s1] it 339/488 steps 694272 train_return nan eval_return 1856.2 expl_var 0.175 kl 0.0092 sps 1323
+[q3_critic1epoch_s1] it 340/488 steps 696320 train_return 1558.7 eval_return 1897.3 expl_var -0.009 kl 0.0099 sps 1318
+[q3_critic1epoch_s1] it 341/488 steps 698368 train_return nan eval_return 1897.3 expl_var 0.218 kl 0.0108 sps 1319
+[q3_critic1epoch_s1] it 342/488 steps 700416 train_return nan eval_return 1897.3 expl_var 0.225 kl 0.0108 sps 1320
+[q3_critic1epoch_s1] it 343/488 steps 702464 train_return nan eval_return 1897.3 expl_var 0.248 kl 0.0113 sps 1320
+[q3_critic1epoch_s1] it 344/488 steps 704512 train_return 1535.2 eval_return 1897.3 expl_var 0.385 kl 0.0124 sps 1321
+[q3_critic1epoch_s1] it 345/488 steps 706560 train_return nan eval_return 1897.3 expl_var 0.227 kl 0.0112 sps 1321
+[q3_critic1epoch_s1] it 346/488 steps 708608 train_return nan eval_return 1897.3 expl_var 0.099 kl 0.0095 sps 1322
+[q3_critic1epoch_s1] it 347/488 steps 710656 train_return nan eval_return 1897.3 expl_var 0.231 kl 0.0089 sps 1321
+[q3_critic1epoch_s1] it 348/488 steps 712704 train_return 1619.9 eval_return 1897.3 expl_var 0.290 kl 0.0114 sps 1322
+[q3_critic1epoch_s1] it 349/488 steps 714752 train_return nan eval_return 1897.3 expl_var 0.876 kl 0.0097 sps 1322
+[q3_critic1epoch_s1] it 350/488 steps 716800 train_return nan eval_return 2009.7 expl_var 0.865 kl 0.0104 sps 1318
+[q3_critic1epoch_s1] it 351/488 steps 718848 train_return nan eval_return 2009.7 expl_var 0.865 kl 0.0098 sps 1318
+[q3_critic1epoch_s1] it 352/488 steps 720896 train_return 1413.9 eval_return 2009.7 expl_var 0.870 kl 0.0105 sps 1319
+[q3_critic1epoch_s1] it 353/488 steps 722944 train_return nan eval_return 2009.7 expl_var 0.221 kl 0.0098 sps 1319
+[q3_critic1epoch_s1] it 354/488 steps 724992 train_return nan eval_return 2009.7 expl_var 0.160 kl 0.0100 sps 1320
+[q3_critic1epoch_s1] it 355/488 steps 727040 train_return nan eval_return 2009.7 expl_var 0.169 kl 0.0092 sps 1321
+[q3_critic1epoch_s1] it 356/488 steps 729088 train_return 1624.8 eval_return 2009.7 expl_var 0.391 kl 0.0106 sps 1321
+[q3_critic1epoch_s1] it 357/488 steps 731136 train_return nan eval_return 2009.7 expl_var 0.233 kl 0.0104 sps 1322
+[q3_critic1epoch_s1] it 358/488 steps 733184 train_return nan eval_return 2009.7 expl_var 0.522 kl 0.0108 sps 1322
+[q3_critic1epoch_s1] it 359/488 steps 735232 train_return nan eval_return 2009.7 expl_var 0.926 kl 0.0092 sps 1322
+[q3_critic1epoch_s1] it 360/488 steps 737280 train_return 1462.9 eval_return 1646.5 expl_var 0.692 kl 0.0099 sps 1318
+[q3_critic1epoch_s1] it 361/488 steps 739328 train_return nan eval_return 1646.5 expl_var 0.273 kl 0.0113 sps 1318
+[q3_critic1epoch_s1] it 362/488 steps 741376 train_return nan eval_return 1646.5 expl_var 0.141 kl 0.0106 sps 1318
+[q3_critic1epoch_s1] it 363/488 steps 743424 train_return nan eval_return 1646.5 expl_var 0.260 kl 0.0103 sps 1317
+[q3_critic1epoch_s1] it 364/488 steps 745472 train_return 1665.0 eval_return 1646.5 expl_var 0.526 kl 0.0113 sps 1317
+[q3_critic1epoch_s1] it 365/488 steps 747520 train_return nan eval_return 1646.5 expl_var 0.918 kl 0.0105 sps 1317
+[q3_critic1epoch_s1] it 366/488 steps 749568 train_return nan eval_return 1646.5 expl_var 0.924 kl 0.0104 sps 1317
+[q3_critic1epoch_s1] it 367/488 steps 751616 train_return nan eval_return 1646.5 expl_var 0.908 kl 0.0112 sps 1317
+[q3_critic1epoch_s1] it 368/488 steps 753664 train_return 1455.2 eval_return 1646.5 expl_var 0.710 kl 0.0086 sps 1316
+[q3_critic1epoch_s1] it 369/488 steps 755712 train_return nan eval_return 1646.5 expl_var 0.267 kl 0.0097 sps 1317
+[q3_critic1epoch_s1] it 370/488 steps 757760 train_return nan eval_return 2057.7 expl_var 0.173 kl 0.0107 sps 1312
+[q3_critic1epoch_s1] it 371/488 steps 759808 train_return nan eval_return 2057.7 expl_var 0.215 kl 0.0098 sps 1312
+[q3_critic1epoch_s1] it 372/488 steps 761856 train_return 1563.0 eval_return 2057.7 expl_var 0.365 kl 0.0098 sps 1313
+[q3_critic1epoch_s1] it 373/488 steps 763904 train_return nan eval_return 2057.7 expl_var 0.231 kl 0.0108 sps 1314
+[q3_critic1epoch_s1] it 374/488 steps 765952 train_return nan eval_return 2057.7 expl_var 0.220 kl 0.0103 sps 1314
+[q3_critic1epoch_s1] it 375/488 steps 768000 train_return 1627.2 eval_return 2057.7 expl_var 0.937 kl 0.0102 sps 1315
+[q3_critic1epoch_s1] it 376/488 steps 770048 train_return nan eval_return 2057.7 expl_var 0.478 kl 0.0091 sps 1315
+[q3_critic1epoch_s1] it 377/488 steps 772096 train_return nan eval_return 2057.7 expl_var 0.094 kl 0.0098 sps 1315
+[q3_critic1epoch_s1] it 378/488 steps 774144 train_return nan eval_return 2057.7 expl_var 0.273 kl 0.0086 sps 1316
+[q3_critic1epoch_s1] it 379/488 steps 776192 train_return 1641.1 eval_return 2057.7 expl_var 0.555 kl 0.0087 sps 1317
+[q3_critic1epoch_s1] it 380/488 steps 778240 train_return nan eval_return 1861.6 expl_var 0.692 kl 0.0107 sps 1313
+[q3_critic1epoch_s1] it 381/488 steps 780288 train_return nan eval_return 1861.6 expl_var 0.957 kl 0.0095 sps 1313
+[q3_critic1epoch_s1] it 382/488 steps 782336 train_return nan eval_return 1861.6 expl_var 0.960 kl 0.0095 sps 1314
+[q3_critic1epoch_s1] it 383/488 steps 784384 train_return 1232.6 eval_return 1861.6 expl_var 0.938 kl 0.0091 sps 1314
+[q3_critic1epoch_s1] it 384/488 steps 786432 train_return nan eval_return 1861.6 expl_var 0.100 kl 0.0096 sps 1315
+[q3_critic1epoch_s1] it 385/488 steps 788480 train_return nan eval_return 1861.6 expl_var 0.161 kl 0.0088 sps 1315
+[q3_critic1epoch_s1] it 386/488 steps 790528 train_return nan eval_return 1861.6 expl_var 0.247 kl 0.0089 sps 1316
+[q3_critic1epoch_s1] it 387/488 steps 792576 train_return 1773.0 eval_return 1861.6 expl_var 0.363 kl 0.0103 sps 1317
+[q3_critic1epoch_s1] it 388/488 steps 794624 train_return nan eval_return 1861.6 expl_var 0.225 kl 0.0101 sps 1317
+[q3_critic1epoch_s1] it 389/488 steps 796672 train_return nan eval_return 1861.6 expl_var 0.247 kl 0.0092 sps 1318
+[q3_critic1epoch_s1] it 390/488 steps 798720 train_return nan eval_return 1966.7 expl_var 0.250 kl 0.0078 sps 1314
+[q3_critic1epoch_s1] it 391/488 steps 800768 train_return 1739.4 eval_return 1966.7 expl_var 0.405 kl 0.0097 sps 1315
+[q3_critic1epoch_s1] it 392/488 steps 802816 train_return nan eval_return 1966.7 expl_var 0.249 kl 0.0090 sps 1315
+[q3_critic1epoch_s1] it 393/488 steps 804864 train_return nan eval_return 1966.7 expl_var 0.261 kl 0.0106 sps 1316
+[q3_critic1epoch_s1] it 394/488 steps 806912 train_return nan eval_return 1966.7 expl_var 0.117 kl 0.0076 sps 1316
+[q3_critic1epoch_s1] it 395/488 steps 808960 train_return 1697.0 eval_return 1966.7 expl_var 0.497 kl 0.0078 sps 1317
+[q3_critic1epoch_s1] it 396/488 steps 811008 train_return nan eval_return 1966.7 expl_var 0.408 kl 0.0096 sps 1317
+[q3_critic1epoch_s1] it 397/488 steps 813056 train_return nan eval_return 1966.7 expl_var 0.222 kl 0.0087 sps 1317
+[q3_critic1epoch_s1] it 398/488 steps 815104 train_return nan eval_return 1966.7 expl_var 0.831 kl 0.0083 sps 1317
+[q3_critic1epoch_s1] it 399/488 steps 817152 train_return 1602.7 eval_return 1966.7 expl_var 0.823 kl 0.0087 sps 1318
+[q3_critic1epoch_s1] it 400/488 steps 819200 train_return nan eval_return 1962.5 expl_var 0.228 kl 0.0095 sps 1314
+[q3_critic1epoch_s1] it 401/488 steps 821248 train_return nan eval_return 1962.5 expl_var 0.213 kl 0.0088 sps 1314
+[q3_critic1epoch_s1] it 402/488 steps 823296 train_return nan eval_return 1962.5 expl_var 0.239 kl 0.0097 sps 1315
+[q3_critic1epoch_s1] it 403/488 steps 825344 train_return 1669.4 eval_return 1962.5 expl_var 0.304 kl 0.0084 sps 1315
+[q3_critic1epoch_s1] it 404/488 steps 827392 train_return nan eval_return 1962.5 expl_var 0.206 kl 0.0076 sps 1316
+[q3_critic1epoch_s1] it 405/488 steps 829440 train_return nan eval_return 1962.5 expl_var 0.316 kl 0.0084 sps 1316
+[q3_critic1epoch_s1] it 406/488 steps 831488 train_return nan eval_return 1962.5 expl_var 0.300 kl 0.0084 sps 1317
+[q3_critic1epoch_s1] it 407/488 steps 833536 train_return 1673.0 eval_return 1962.5 expl_var 0.213 kl 0.0089 sps 1317
+[q3_critic1epoch_s1] it 408/488 steps 835584 train_return nan eval_return 1962.5 expl_var 0.103 kl 0.0085 sps 1317
+[q3_critic1epoch_s1] it 409/488 steps 837632 train_return nan eval_return 1962.5 expl_var 0.262 kl 0.0074 sps 1317
+[q3_critic1epoch_s1] it 410/488 steps 839680 train_return nan eval_return 1882.2 expl_var 0.315 kl 0.0072 sps 1314
+[q3_critic1epoch_s1] it 411/488 steps 841728 train_return 1727.2 eval_return 1882.2 expl_var 0.277 kl 0.0079 sps 1315
+[q3_critic1epoch_s1] it 412/488 steps 843776 train_return nan eval_return 1882.2 expl_var 0.152 kl 0.0084 sps 1315
+[q3_critic1epoch_s1] it 413/488 steps 845824 train_return nan eval_return 1882.2 expl_var 0.213 kl 0.0081 sps 1315
+[q3_critic1epoch_s1] it 414/488 steps 847872 train_return nan eval_return 1882.2 expl_var 0.135 kl 0.0081 sps 1316
+[q3_critic1epoch_s1] it 415/488 steps 849920 train_return 1737.8 eval_return 1882.2 expl_var 0.270 kl 0.0077 sps 1317
+[q3_critic1epoch_s1] it 416/488 steps 851968 train_return nan eval_return 1882.2 expl_var 0.286 kl 0.0069 sps 1317
+[q3_critic1epoch_s1] it 417/488 steps 854016 train_return nan eval_return 1882.2 expl_var 0.161 kl 0.0070 sps 1318
+[q3_critic1epoch_s1] it 418/488 steps 856064 train_return 1738.6 eval_return 1882.2 expl_var 0.246 kl 0.0078 sps 1319
+[q3_critic1epoch_s1] it 419/488 steps 858112 train_return nan eval_return 1882.2 expl_var 0.283 kl 0.0077 sps 1319
+[q3_critic1epoch_s1] it 420/488 steps 860160 train_return nan eval_return 1565.7 expl_var 0.114 kl 0.0072 sps 1316
+[q3_critic1epoch_s1] it 421/488 steps 862208 train_return nan eval_return 1565.7 expl_var 0.189 kl 0.0080 sps 1317
+[q3_critic1epoch_s1] it 422/488 steps 864256 train_return 1709.9 eval_return 1565.7 expl_var 0.315 kl 0.0071 sps 1318
+[q3_critic1epoch_s1] it 423/488 steps 866304 train_return nan eval_return 1565.7 expl_var 0.244 kl 0.0077 sps 1318
+[q3_critic1epoch_s1] it 424/488 steps 868352 train_return nan eval_return 1565.7 expl_var 0.167 kl 0.0066 sps 1319
+[q3_critic1epoch_s1] it 425/488 steps 870400 train_return nan eval_return 1565.7 expl_var 0.244 kl 0.0067 sps 1320
+[q3_critic1epoch_s1] it 426/488 steps 872448 train_return 1708.4 eval_return 1565.7 expl_var 0.285 kl 0.0090 sps 1321
+[q3_critic1epoch_s1] it 427/488 steps 874496 train_return nan eval_return 1565.7 expl_var 0.173 kl 0.0059 sps 1321
+[q3_critic1epoch_s1] it 428/488 steps 876544 train_return nan eval_return 1565.7 expl_var 0.281 kl 0.0067 sps 1322
+[q3_critic1epoch_s1] it 429/488 steps 878592 train_return nan eval_return 1565.7 expl_var 0.182 kl 0.0076 sps 1322
+[q3_critic1epoch_s1] it 430/488 steps 880640 train_return 1748.9 eval_return 1951.1 expl_var 0.367 kl 0.0090 sps 1319
+[q3_critic1epoch_s1] it 431/488 steps 882688 train_return nan eval_return 1951.1 expl_var 0.217 kl 0.0061 sps 1320
+[q3_critic1epoch_s1] it 432/488 steps 884736 train_return nan eval_return 1951.1 expl_var 0.149 kl 0.0074 sps 1321
+[q3_critic1epoch_s1] it 433/488 steps 886784 train_return nan eval_return 1951.1 expl_var 0.180 kl 0.0064 sps 1321
+[q3_critic1epoch_s1] it 434/488 steps 888832 train_return 1713.9 eval_return 1951.1 expl_var 0.842 kl 0.0072 sps 1322
+[q3_critic1epoch_s1] it 435/488 steps 890880 train_return nan eval_return 1951.1 expl_var 0.176 kl 0.0058 sps 1322
+[q3_critic1epoch_s1] it 436/488 steps 892928 train_return nan eval_return 1951.1 expl_var 0.124 kl 0.0056 sps 1323
+[q3_critic1epoch_s1] it 437/488 steps 894976 train_return nan eval_return 1951.1 expl_var 0.189 kl 0.0065 sps 1324
+[q3_critic1epoch_s1] it 438/488 steps 897024 train_return 1823.5 eval_return 1951.1 expl_var 0.485 kl 0.0062 sps 1324
+[q3_critic1epoch_s1] it 439/488 steps 899072 train_return nan eval_return 1951.1 expl_var 0.148 kl 0.0068 sps 1325
+[q3_critic1epoch_s1] it 440/488 steps 901120 train_return nan eval_return 2100.6 expl_var 0.239 kl 0.0065 sps 1322
+[q3_critic1epoch_s1] it 441/488 steps 903168 train_return nan eval_return 2100.6 expl_var 0.882 kl 0.0061 sps 1323
+[q3_critic1epoch_s1] it 442/488 steps 905216 train_return 1738.5 eval_return 2100.6 expl_var 0.894 kl 0.0065 sps 1324
+[q3_critic1epoch_s1] it 443/488 steps 907264 train_return nan eval_return 2100.6 expl_var 0.236 kl 0.0055 sps 1325
+[q3_critic1epoch_s1] it 444/488 steps 909312 train_return nan eval_return 2100.6 expl_var 0.252 kl 0.0062 sps 1326
+[q3_critic1epoch_s1] it 445/488 steps 911360 train_return nan eval_return 2100.6 expl_var 0.390 kl 0.0065 sps 1326
+[q3_critic1epoch_s1] it 446/488 steps 913408 train_return 1759.3 eval_return 2100.6 expl_var 0.554 kl 0.0066 sps 1327
+[q3_critic1epoch_s1] it 447/488 steps 915456 train_return nan eval_return 2100.6 expl_var 0.935 kl 0.0064 sps 1327
+[q3_critic1epoch_s1] it 448/488 steps 917504 train_return nan eval_return 2100.6 expl_var 0.903 kl 0.0057 sps 1328
+[q3_critic1epoch_s1] it 449/488 steps 919552 train_return nan eval_return 2100.6 expl_var 0.923 kl 0.0053 sps 1329
+[q3_critic1epoch_s1] it 450/488 steps 921600 train_return 1445.2 eval_return 2016.7 expl_var 0.740 kl 0.0043 sps 1326
+[q3_critic1epoch_s1] it 451/488 steps 923648 train_return nan eval_return 2016.7 expl_var 0.250 kl 0.0047 sps 1327
+[q3_critic1epoch_s1] it 452/488 steps 925696 train_return nan eval_return 2016.7 expl_var 0.249 kl 0.0055 sps 1327
+[q3_critic1epoch_s1] it 453/488 steps 927744 train_return nan eval_return 2016.7 expl_var 0.128 kl 0.0064 sps 1328
+[q3_critic1epoch_s1] it 454/488 steps 929792 train_return 1826.2 eval_return 2016.7 expl_var 0.243 kl 0.0048 sps 1328
+[q3_critic1epoch_s1] it 455/488 steps 931840 train_return nan eval_return 2016.7 expl_var 0.225 kl 0.0059 sps 1329
+[q3_critic1epoch_s1] it 456/488 steps 933888 train_return nan eval_return 2016.7 expl_var 0.163 kl 0.0054 sps 1330
+[q3_critic1epoch_s1] it 457/488 steps 935936 train_return nan eval_return 2016.7 expl_var 0.202 kl 0.0049 sps 1330
+[q3_critic1epoch_s1] it 458/488 steps 937984 train_return 1790.7 eval_return 2016.7 expl_var 0.381 kl 0.0045 sps 1331
+[q3_critic1epoch_s1] it 459/488 steps 940032 train_return nan eval_return 2016.7 expl_var 0.292 kl 0.0055 sps 1332
+[q3_critic1epoch_s1] it 460/488 steps 942080 train_return nan eval_return 2135.4 expl_var 0.225 kl 0.0047 sps 1329
+[q3_critic1epoch_s1] it 461/488 steps 944128 train_return 1803.4 eval_return 2135.4 expl_var 0.232 kl 0.0045 sps 1330
+[q3_critic1epoch_s1] it 462/488 steps 946176 train_return nan eval_return 2135.4 expl_var 0.197 kl 0.0041 sps 1331
+[q3_critic1epoch_s1] it 463/488 steps 948224 train_return nan eval_return 2135.4 expl_var 0.311 kl 0.0046 sps 1331
+[q3_critic1epoch_s1] it 464/488 steps 950272 train_return nan eval_return 2135.4 expl_var 0.303 kl 0.0045 sps 1332
+[q3_critic1epoch_s1] it 465/488 steps 952320 train_return 1704.4 eval_return 2135.4 expl_var 0.279 kl 0.0045 sps 1333
+[q3_critic1epoch_s1] it 466/488 steps 954368 train_return nan eval_return 2135.4 expl_var 0.396 kl 0.0042 sps 1333
+[q3_critic1epoch_s1] it 467/488 steps 956416 train_return nan eval_return 2135.4 expl_var 0.223 kl 0.0035 sps 1334
+[q3_critic1epoch_s1] it 468/488 steps 958464 train_return nan eval_return 2135.4 expl_var 0.057 kl 0.0031 sps 1335
+[q3_critic1epoch_s1] it 469/488 steps 960512 train_return 1691.8 eval_return 2135.4 expl_var 0.232 kl 0.0034 sps 1335
+[q3_critic1epoch_s1] it 470/488 steps 962560 train_return nan eval_return 2219.4 expl_var 0.180 kl 0.0027 sps 1332
+[q3_critic1epoch_s1] it 471/488 steps 964608 train_return nan eval_return 2219.4 expl_var 0.252 kl 0.0025 sps 1333
+[q3_critic1epoch_s1] it 472/488 steps 966656 train_return nan eval_return 2219.4 expl_var 0.203 kl 0.0038 sps 1333
+[q3_critic1epoch_s1] it 473/488 steps 968704 train_return 1742.3 eval_return 2219.4 expl_var 0.179 kl 0.0018 sps 1334
+[q3_critic1epoch_s1] it 474/488 steps 970752 train_return nan eval_return 2219.4 expl_var 0.232 kl 0.0029 sps 1334
+[q3_critic1epoch_s1] it 475/488 steps 972800 train_return nan eval_return 2219.4 expl_var 0.302 kl 0.0022 sps 1335
+[q3_critic1epoch_s1] it 476/488 steps 974848 train_return nan eval_return 2219.4 expl_var 0.198 kl 0.0024 sps 1336
+[q3_critic1epoch_s1] it 477/488 steps 976896 train_return 1748.0 eval_return 2219.4 expl_var 0.359 kl 0.0018 sps 1336
+[q3_critic1epoch_s1] it 478/488 steps 978944 train_return nan eval_return 2219.4 expl_var 0.200 kl 0.0023 sps 1337
+[q3_critic1epoch_s1] it 479/488 steps 980992 train_return nan eval_return 2219.4 expl_var 0.204 kl 0.0012 sps 1337
+[q3_critic1epoch_s1] it 480/488 steps 983040 train_return nan eval_return 2108.5 expl_var 0.182 kl 0.0012 sps 1335
+[q3_critic1epoch_s1] it 481/488 steps 985088 train_return 1786.0 eval_return 2108.5 expl_var 0.280 kl 0.0015 sps 1335
+[q3_critic1epoch_s1] it 482/488 steps 987136 train_return nan eval_return 2108.5 expl_var 0.727 kl 0.0009 sps 1336
+[q3_critic1epoch_s1] it 483/488 steps 989184 train_return nan eval_return 2108.5 expl_var 0.906 kl 0.0006 sps 1337
+[q3_critic1epoch_s1] it 484/488 steps 991232 train_return nan eval_return 2108.5 expl_var 0.928 kl 0.0004 sps 1337
+[q3_critic1epoch_s1] it 485/488 steps 993280 train_return 1553.5 eval_return 2108.5 expl_var 0.842 kl 0.0003 sps 1338
+[q3_critic1epoch_s1] it 486/488 steps 995328 train_return nan eval_return 2108.5 expl_var 0.156 kl 0.0002 sps 1338
+[q3_critic1epoch_s1] it 487/488 steps 997376 train_return nan eval_return 2108.5 expl_var 0.165 kl 0.0001 sps 1339
+[q3_critic1epoch_s1] it 488/488 steps 999424 train_return nan eval_return 1973.1 expl_var 0.274 kl 0.0000 sps 1336

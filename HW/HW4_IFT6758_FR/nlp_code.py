@@ -1,5 +1,4 @@
 import pandas as pd
-from sklearn import pipeline
 import nltk
 import re
 import numpy as np

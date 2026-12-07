@@ -21,7 +21,18 @@ def value_loss(new_values, value_targets, old_values=None, clip_coef=None):
         A scalar tensor. Without clipping this is 0.5 * mean squared error.
     """
     # TODO: implement the (optionally clipped) value-function regression loss.
-    raise NotImplementedError
+    # Erreur quadratique entre pred et cible
+    loss_unclipped = (new_values - value_targets) ** 2
+    
+    if clip_coef is None or old_values is None:
+        # Cas simple, donc 0,5 * mean squared error
+        return 0.5 * loss_unclipped.mean()
+    else:
+        # Cas avec clipping, donc on calcule V_clip et on prend le max entre les deux termes.
+        v_clipped = old_values + torch.clamp(new_values - old_values, -clip_coef, clip_coef)
+        loss_clipped = (v_clipped - value_targets) ** 2
+        # le max est une borne pessimiste, donc on prend le max entre les deux termes pour obtenir la perte finale.
+        return 0.5 * torch.max(loss_unclipped, loss_clipped).mean()
 
 
 class ValueCritic(nn.Module):
@@ -66,9 +77,16 @@ class ValueCritic(nn.Module):
                 idx = perm[start:start + minibatch_size]
                 # TODO: one gradient step on the value function for this minibatch.
                 #   1. predict V(s) for obs[idx]
+                new_values = self.forward(obs[idx])
                 #   2. compute the loss with value_loss(...) (pass self.clip_coef)
+                loss = value_loss(new_values, value_targets[idx], old_values[idx], self.clip_coef)
                 #   3. zero the gradients, backpropagate, clip the gradient norm to
                 #      self.max_grad_norm (nn.utils.clip_grad_norm_) and take an optimizer step
+                self.optimizer.zero_grad()
+                loss.backward()
+                nn.utils.clip_grad_norm_(self.parameters(), self.max_grad_norm)
+                self.optimizer.step()
                 #   4. append loss.item() to losses
-                raise NotImplementedError
+                losses.append(loss.item())
+                
         return {"critic/value_loss": float(np.mean(losses))}
